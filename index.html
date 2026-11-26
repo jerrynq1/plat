@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#090d13" />
+  <title>Northstar — Personal Trading Desk</title>
+  <style>
+    :root{color-scheme:dark;--bg:#080c12;--panel:#0e141d;--panel2:#111a25;--panel3:#0a1018;--line:#202c3a;--line2:rgba(137,158,184,.13);--text:#e8eef6;--muted:#8291a5;--dim:#627188;--blue:#56a8ff;--blue-soft:rgba(86,168,255,.13);--green:#27c58b;--green-soft:rgba(39,197,139,.11);--red:#f16b78;--red-soft:rgba(241,107,120,.11);--amber:#e8b45b;--radius:9px}
+    *{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{overflow:hidden}button,input,select{font:inherit}button{color:inherit}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+    .app{height:100dvh;min-height:600px;display:grid;grid-template-rows:58px 43px minmax(0,1fr) 25px;background:radial-gradient(ellipse at 52% 0%,rgba(30,60,91,.13),transparent 45%),var(--bg)}
+    .topbar{display:flex;align-items:center;gap:15px;padding:0 15px;border-bottom:1px solid var(--line);background:#0b1119;min-width:0}.brand{display:flex;align-items:center;gap:9px;min-width:185px}.brand-mark{width:29px;height:29px;display:grid;place-items:center;border:1px solid rgba(86,168,255,.45);border-radius:8px;background:var(--blue-soft);color:#9dccff;font-size:15px;font-weight:850}.brand-name{font-size:12px;font-weight:850;letter-spacing:.17em}.brand-sub{font-size:8px;letter-spacing:.14em;color:var(--muted);margin-top:2px}.divider-v{height:25px;width:1px;background:var(--line)}
+    .symbol-form{display:flex;align-items:center;gap:7px;width:min(330px,32vw);min-width:180px}.symbol-wrap{height:33px;display:flex;align-items:center;gap:8px;padding:0 10px;border:1px solid var(--line);border-radius:7px;background:#080e15;flex:1;min-width:0}.symbol-wrap span{color:var(--muted)}.symbol-input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--text);text-transform:uppercase;font-size:11px;font-weight:750;letter-spacing:.04em}.symbol-input::placeholder{color:var(--dim);text-transform:none;font-weight:400}.btn{height:32px;padding:0 11px;border:1px solid var(--line);border-radius:7px;background:#121b26;color:#c4cfdd;cursor:pointer;font-size:10px;font-weight:700;white-space:nowrap}.btn:hover{border-color:#40556d;background:#172331}.btn.primary{border-color:rgba(86,168,255,.42);background:var(--blue-soft);color:#a8d3ff}.btn.ghost{background:transparent}.btn.small{height:27px;padding:0 8px;font-size:9px}.btn.danger{color:#ff9ca5;border-color:rgba(241,107,120,.25);background:var(--red-soft)}.top-spacer{flex:1}.work-label{font-size:8px;color:var(--muted);letter-spacing:.11em}.workspace-picker{height:32px;max-width:150px;border:1px solid var(--line);border-radius:7px;background:#0b121b;color:#c8d4e2;padding:0 8px;font-size:10px;min-width:105px}.save-state{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:9px;white-space:nowrap}.save-dot{width:6px;height:6px;border-radius:100%;background:var(--green);box-shadow:0 0 7px rgba(39,197,139,.4)}.paper-badge{padding:6px 8px;border:1px solid rgba(232,180,91,.27);border-radius:6px;color:#eac27c;background:rgba(232,180,91,.08);font-size:8px;font-weight:800;letter-spacing:.1em;white-space:nowrap}
+    .toolbar{display:flex;align-items:center;gap:7px;padding:0 14px;border-bottom:1px solid var(--line);background:#0c131c;min-width:0;overflow-x:auto;scrollbar-width:none}.toolbar::-webkit-scrollbar{display:none}.toolbar-label{color:var(--dim);font-size:8px;font-weight:800;letter-spacing:.12em;margin-right:2px;white-space:nowrap}.tool-sep{height:19px;width:1px;background:var(--line);margin:0 4px}.time-btn,.study-btn{height:26px;min-width:29px;padding:0 8px;border:1px solid transparent;border-radius:5px;background:transparent;color:#8493a6;font-size:9px;font-weight:700;cursor:pointer;white-space:nowrap}.time-btn:hover,.study-btn:hover{background:#162333;color:#cbd7e5}.time-btn.active{border-color:rgba(86,168,255,.25);background:var(--blue-soft);color:#9bcaff}.study-btn.active{border-color:rgba(86,168,255,.2);background:rgba(86,168,255,.09);color:#a9d2ff}.toolbar select{height:27px;padding:0 7px;border:1px solid var(--line);border-radius:5px;background:#101923;color:#aebccd;font-size:9px}
+    .workspace{min-height:0;display:grid;grid-template-columns:190px minmax(350px,1fr) 292px;grid-template-rows:minmax(280px,1fr) 205px}.sidebar{grid-row:1/3;min-height:0;overflow:auto;border-right:1px solid var(--line);background:#0a1017;padding:14px 10px}.section-head{display:flex;align-items:center;justify-content:space-between;padding:0 6px;color:#a2b0c1;font-size:9px;font-weight:850;letter-spacing:.14em}.count{padding:2px 6px;border:1px solid var(--line);border-radius:5px;color:var(--muted);font-size:8px}.watchlist{display:grid;gap:3px;margin-top:11px}.watch-item{width:100%;display:flex;align-items:center;gap:8px;padding:8px 7px;border:1px solid transparent;border-radius:7px;background:transparent;text-align:left;cursor:pointer}.watch-item:hover{background:rgba(255,255,255,.035)}.watch-item.active{border-color:rgba(86,168,255,.22);background:var(--blue-soft)}.watch-icon{width:31px;height:29px;display:grid;place-items:center;border:1px solid var(--line);border-radius:6px;background:#111a25;color:#bbc9d9;font-size:8px;font-weight:850}.watch-item.active .watch-icon{border-color:rgba(86,168,255,.3);background:rgba(86,168,255,.1);color:#a7d2ff}.watch-meta{display:block;min-width:0}.watch-symbol{display:block;font-size:10px;font-weight:850;letter-spacing:.04em}.watch-name{display:block;overflow:hidden;max-width:115px;margin-top:3px;color:var(--muted);font-size:8px;text-overflow:ellipsis;white-space:nowrap}.watch-remove{margin-left:auto;color:#617189;background:transparent;border:0;font-size:12px;cursor:pointer;opacity:0}.watch-item:hover .watch-remove{opacity:1}.sidebar-actions{display:flex;gap:6px;margin:10px 4px}.sidebar-note{margin:16px 6px 0;padding-top:12px;border-top:1px solid var(--line2);color:#65748a;font-size:9px;line-height:1.55}
+    .center{min-width:0;min-height:0;display:flex;flex-direction:column;padding:10px 10px 8px;gap:8px}.chart-title-row{display:flex;align-items:center;gap:9px;min-height:34px}.instrument-badge{width:31px;height:31px;display:grid;place-items:center;border:1px solid var(--line);border-radius:7px;background:#121b27;color:#c2d1e2;font-size:8px;font-weight:850}.instrument-title{font-size:12px;font-weight:800;letter-spacing:.015em}.instrument-sub{margin-top:3px;color:var(--muted);font-size:9px}.chart-pills{display:flex;align-items:center;gap:6px;margin-left:auto}.pill{padding:5px 7px;border:1px solid var(--line);border-radius:5px;background:rgba(255,255,255,.018);color:#93a3b7;font-size:8px;letter-spacing:.07em;white-space:nowrap}.pill.blue{border-color:rgba(86,168,255,.22);background:var(--blue-soft);color:#a3d0ff}.chart-frame{position:relative;min-height:0;flex:1;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:#0b1119}.chart-loading{position:absolute;inset:0;z-index:0;display:grid;place-items:center;pointer-events:none;color:#75869c;font-size:10px;letter-spacing:.08em}.tradingview-widget-container,.tradingview-widget-container__widget,#chart-mount{width:100%;height:100%}.tradingview-widget-container__widget{height:calc(100% - 20px)}.tradingview-widget-copyright{height:20px;display:flex;align-items:center;justify-content:flex-end;padding:0 9px;border-top:1px solid rgba(130,150,175,.08);color:#718095;font-size:8px}.tradingview-widget-copyright a{color:#8aa2bd;text-decoration:none}
+    .ticket{min-width:0;min-height:0;overflow:auto;border-left:1px solid var(--line);background:#0b1119;padding:13px 12px}.panel-title{display:flex;align-items:center;justify-content:space-between;color:#a9b6c7;font-size:9px;font-weight:850;letter-spacing:.13em}.panel-subtle{color:var(--muted);font-size:8px;font-weight:500;letter-spacing:0}.account-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:11px 0 14px}.metric{padding:8px;border:1px solid var(--line);border-radius:7px;background:rgba(255,255,255,.018)}.metric-label{color:var(--muted);font-size:8px}.metric-value{margin-top:5px;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}.metric-value.positive{color:var(--green)}.metric-value.negative{color:var(--red)}.ticket-divider{height:1px;background:var(--line);margin:12px 0}.field-label{display:flex;justify-content:space-between;gap:6px;margin:10px 0 5px;color:#9aa9bc;font-size:8px;font-weight:750;letter-spacing:.07em}.field-note{color:var(--dim);font-size:8px;font-weight:500;letter-spacing:0}.field,.field-select{width:100%;height:33px;padding:0 9px;border:1px solid var(--line);border-radius:6px;outline:0;background:#080e15;color:#e0e8f2;font-size:11px;font-weight:650;font-variant-numeric:tabular-nums}.field:focus,.field-select:focus{border-color:rgba(86,168,255,.55)}.side-switch{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:11px 0 7px}.side-btn{height:34px;border:1px solid var(--line);border-radius:6px;background:#111923;color:#9eacbd;font-size:10px;font-weight:850;cursor:pointer}.side-btn.buy.active{border-color:rgba(39,197,139,.42);background:var(--green-soft);color:#5bdfa9}.side-btn.sell.active{border-color:rgba(241,107,120,.4);background:var(--red-soft);color:#ff98a3}.price-box{display:grid;grid-template-columns:minmax(0,1fr) 74px;gap:6px}.price-box .field{min-width:0}.order-summary{margin:11px 0;padding:9px;border:1px solid var(--line);border-radius:6px;background:rgba(255,255,255,.018);color:#8393a8;font-size:8px;line-height:1.5}.order-summary strong{color:#d2dce8;font-size:9px}.submit-order{width:100%;height:38px;border:1px solid rgba(39,197,139,.4);border-radius:7px;background:linear-gradient(180deg,rgba(39,197,139,.22),rgba(39,197,139,.12));color:#72e4b6;font-size:10px;font-weight:900;letter-spacing:.08em;cursor:pointer}.submit-order.sell{border-color:rgba(241,107,120,.4);background:linear-gradient(180deg,rgba(241,107,120,.2),rgba(241,107,120,.1));color:#ff9da6}.paper-disclaimer{margin-top:10px;color:#68788d;font-size:8px;line-height:1.5}
+    .dock{grid-column:2/4;min-height:0;border-top:1px solid var(--line);background:#0b1119;display:flex;flex-direction:column}.dock-tabs{height:36px;display:flex;align-items:center;gap:3px;padding:0 10px;border-bottom:1px solid var(--line);flex-shrink:0}.dock-tab{height:28px;padding:0 10px;border:1px solid transparent;border-radius:5px;background:transparent;color:#8190a4;font-size:9px;font-weight:750;cursor:pointer}.dock-tab.active{border-color:rgba(86,168,255,.2);background:var(--blue-soft);color:#a4cefa}.tab-count{margin-left:5px;padding:1px 4px;border-radius:4px;background:#1a2634;color:#92a3b8;font-size:8px}.dock-content{min-height:0;flex:1;overflow:auto}.dock-table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:9px}.dock-table th{position:sticky;top:0;padding:8px 10px;background:#0d151f;color:#74859b;text-align:right;font-size:8px;font-weight:800;letter-spacing:.08em}.dock-table th:first-child,.dock-table td:first-child{text-align:left;padding-left:14px}.dock-table td{padding:7px 10px;border-top:1px solid rgba(137,158,184,.08);color:#bbc7d5;text-align:right;font-variant-numeric:tabular-nums}.empty-state{height:100%;min-height:90px;display:grid;place-items:center;color:#687990;font-size:9px}.text-green{color:var(--green)!important}.text-red{color:var(--red)!important}.row-action{height:23px;padding:0 7px;border:1px solid var(--line);border-radius:4px;background:#131d29;color:#b2c0d0;font-size:8px;cursor:pointer}.row-action.close{border-color:rgba(241,107,120,.22);color:#ff9ca5;background:var(--red-soft)}.account-view{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px}.account-card{padding:10px;border:1px solid var(--line);border-radius:7px;background:rgba(255,255,255,.018)}.account-card .label{color:var(--muted);font-size:8px}.account-card .value{margin-top:6px;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}.account-actions{display:flex;align-items:center;gap:8px;padding:0 12px 10px;color:var(--muted);font-size:8px}
+    .statusbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 12px;border-top:1px solid var(--line);background:#0b1118;color:#6c7d92;font-size:8px;letter-spacing:.045em}.status-left,.status-right{display:flex;align-items:center;gap:11px}.status-online{display:flex;align-items:center;gap:5px}.status-online i{width:5px;height:5px;border-radius:50%;background:var(--green)}
+    dialog{width:min(420px,calc(100vw - 28px));padding:0;border:1px solid #2b3a4c;border-radius:12px;background:#0e1621;color:var(--text);box-shadow:0 24px 80px rgba(0,0,0,.55)}dialog::backdrop{background:rgba(1,5,10,.72);backdrop-filter:blur(3px)}.dialog-head{display:flex;align-items:center;justify-content:space-between;padding:15px 16px;border-bottom:1px solid var(--line);font-size:11px;font-weight:850;letter-spacing:.08em}.dialog-body{padding:15px 16px;color:#9aa9bc;font-size:10px;line-height:1.6}.dialog-actions{display:flex;justify-content:flex-end;gap:7px;padding:0 16px 15px}.toast{position:fixed;right:17px;bottom:39px;z-index:20;max-width:min(360px,calc(100vw - 34px));padding:10px 13px;border:1px solid #34485f;border-radius:7px;background:#121e2b;color:#d6e2f0;box-shadow:0 8px 30px rgba(0,0,0,.35);font-size:9px;opacity:0;transform:translateY(8px);pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:translateY(0)}
+    @media(max-width:1050px){.workspace{grid-template-columns:160px minmax(300px,1fr) 270px}.brand{min-width:155px}.brand-sub{display:none}.work-label,.save-state{display:none}}
+    @media(max-width:800px){body{overflow:auto}.app{height:auto;min-height:100dvh;display:flex;flex-direction:column}.topbar{height:55px;flex-shrink:0;padding:0 9px;gap:8px}.brand{min-width:32px}.brand-name,.brand-sub,.divider-v,.top-spacer,.paper-badge,.work-label,.save-state{display:none}.symbol-form{width:auto;min-width:0;flex:1}.workspace-picker{max-width:100px;min-width:85px}.toolbar{height:42px;flex-shrink:0;padding:0 8px}.workspace{display:flex;flex-direction:column;min-height:0;overflow:visible}.sidebar{display:block;order:0;border-right:0;border-bottom:1px solid var(--line);padding:8px 9px;overflow:visible}.sidebar .section-head,.sidebar-note,.sidebar-actions{display:none}.watchlist{display:flex;overflow-x:auto;gap:5px;margin:0;scrollbar-width:none}.watch-item{flex:0 0 auto;width:auto;padding:5px 7px;border-color:var(--line);gap:6px}.watch-icon{width:26px;height:25px}.watch-name,.watch-remove{display:none}.center{order:1;height:58vh;min-height:370px;padding:8px}.chart-pills .pill:first-child{display:none}.ticket{order:2;border-left:0;border-top:1px solid var(--line);overflow:visible;padding:13px}.ticket-inner{max-width:600px;margin:auto}.dock{order:3;min-height:205px;border-top:1px solid var(--line)}.dock-content{min-height:155px}.statusbar{height:25px;flex-shrink:0}.status-right{display:none}.account-view{grid-template-columns:1fr 1fr}.account-card .value{font-size:13px}}
+    @media(max-width:430px){.topbar{gap:6px}.brand-mark{width:25px;height:25px}.workspace-picker{max-width:83px;min-width:76px;font-size:9px}.btn{padding:0 8px}.symbol-wrap{padding:0 7px}.symbol-input{font-size:10px}.chart-title-row{gap:7px}.instrument-title{font-size:10px}.instrument-sub{font-size:8px}.chart-meta .pill{font-size:7px;padding:4px}.dock-tab{padding:0 7px;font-size:8px}.account-grid{gap:5px}}
+
+    .view-switch{display:flex;align-items:center;gap:5px;margin-left:2px}.view-switch button{height:30px;padding:0 10px;border:1px solid transparent;border-radius:7px;background:transparent;color:#8493a6;font-size:10px;font-weight:750;cursor:pointer}.view-switch button:hover{background:#142131;color:#dbe7f4}.view-switch button.active{border-color:rgba(86,168,255,.28);background:var(--blue-soft);color:#a9d3ff}
+    .connection-view{display:none;min-height:0;overflow:auto;padding:26px clamp(14px,3vw,36px) 44px;background:radial-gradient(ellipse at 50% 0%,rgba(35,65,98,.20),transparent 46%),#080d15;grid-row:2}
+    .connection-view[hidden]{display:none!important}.app.connection-mode{grid-template-rows:58px minmax(0,1fr)}.app.connection-mode .toolbar,.app.connection-mode .workspace,.app.connection-mode .statusbar,.app.connection-mode .symbol-form,.app.connection-mode .divider-v,.app.connection-mode #workspace-picker,.app.connection-mode #new-layout,.app.connection-mode #rename-layout,.app.connection-mode #delete-layout,.app.connection-mode #save-layout,.app.connection-mode #save-state,.app.connection-mode .paper-badge{display:none}.app.connection-mode .connection-view{display:block}
+    .connection-inner{width:min(920px,100%);margin:0 auto}.connection-kicker{color:#74879e;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;letter-spacing:.19em;text-transform:uppercase}.connection-page-title{margin:8px 0 24px;color:#dce6f2;font-size:23px;font-weight:680;letter-spacing:-.025em}
+    .connection-card{padding:clamp(20px,3.4vw,36px);border:1px solid rgba(205,171,102,.52);border-radius:24px;background:linear-gradient(145deg,rgba(14,23,36,.98),rgba(8,15,25,.98));box-shadow:0 18px 60px rgba(0,0,0,.19)}
+    .connection-card h2{margin:0 0 16px;color:#e0e8f2;font-size:21px;line-height:1.25;font-weight:720}.connection-intro{margin:0 0 20px;color:#8c9db3;font-size:14px;line-height:1.75}.connection-intro code{color:#b5c4d6;font-size:.95em}
+    .connection-form{display:grid;gap:15px}.connection-field{min-width:0}.connection-label{display:block;margin:0 0 7px;color:#91a2b8;font-size:13px;font-weight:550}.connection-input,.connection-select{display:block;width:100%;height:52px;padding:0 14px;border:1px solid #2a4059;border-radius:12px;background:#08111c;color:#e6edf6;font-size:16px;outline:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.015)}.connection-input::placeholder{color:#53657a}.connection-input:focus,.connection-select:focus{border-color:#4b9ac6;box-shadow:0 0 0 3px rgba(59,160,197,.10)}.connection-secret-row{display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:9px}.connection-show{height:52px;border:1px solid #2a4059;border-radius:12px;background:#142235;color:#b8c8da;font-size:14px;font-weight:650;cursor:pointer}.connection-show:hover{background:#1a2d43;border-color:#3b5878}
+    .connection-hint{margin:7px 0 0;color:#75879e;font-size:11px;line-height:1.6}.connection-options{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:2px 1px}.remember-setting{display:flex;align-items:center;gap:9px;color:#9aabc0;font-size:12px;cursor:pointer}.remember-setting input{width:16px;height:16px;accent-color:#3da8b7}.connection-env-note{color:#74869b;font-size:11px}
+    .connection-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:2px}.connection-action{min-height:46px;padding:0 18px;border:1px solid #2b4058;border-radius:11px;background:#142235;color:#b8c8d9;font-size:14px;font-weight:700;cursor:pointer}.connection-action:hover{border-color:#45617e;background:#1a2c40}.connection-action.primary{border-color:rgba(68,185,194,.55);background:linear-gradient(180deg,#226b78,#174e62);color:#e3f8fa;box-shadow:0 7px 20px rgba(21,119,137,.16)}.connection-action.primary:hover{background:linear-gradient(180deg,#2a7c88,#1b5c70)}.connection-action.danger{border-color:rgba(241,107,120,.25);background:rgba(241,107,120,.07);color:#f2a0a8}.connection-action:disabled{opacity:.42;cursor:not-allowed}
+    .connection-status{display:flex;align-items:center;gap:10px;margin-top:20px;padding:13px 14px;border:1px solid rgba(130,150,175,.15);border-radius:11px;background:rgba(255,255,255,.025);color:#91a2b7;font-size:12px;line-height:1.45}.connection-status-dot{width:9px;height:9px;flex:0 0 auto;border-radius:50%;background:#718096}.connection-status[data-state="connecting"] .connection-status-dot{background:#e3b45e;box-shadow:0 0 12px rgba(227,180,94,.5)}.connection-status[data-state="connected"]{border-color:rgba(39,197,139,.23);color:#9be0c2}.connection-status[data-state="connected"] .connection-status-dot{background:#37c990;box-shadow:0 0 12px rgba(39,201,144,.45)}.connection-status[data-state="error"]{border-color:rgba(241,107,120,.24);color:#f0a0a8}.connection-status[data-state="error"] .connection-status-dot{background:#ec7180}
+    .connection-log{margin-top:12px;padding:12px 14px;border:1px solid rgba(130,150,175,.12);border-radius:10px;background:rgba(2,7,13,.32);color:#728399;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;max-height:160px;overflow:auto}.connection-security{margin:14px 2px 0;color:#75879b;font-size:11px;line-height:1.7}.connection-security strong{color:#b8c8d8;font-weight:650}.connection-account{display:none;align-items:center;gap:7px;margin-top:10px;color:#8ba2b8;font-size:11px}.connection-account.visible{display:flex}.connection-account code{color:#c4d2e1}
+    .mobile-nav{display:none}
+    @media(max-width:800px){.view-switch{margin-left:auto}.view-switch button{height:31px;padding:0 9px;font-size:10px}.app.connection-mode{display:flex;flex-direction:column;height:100dvh;min-height:0}.app.connection-mode .topbar{height:55px;flex-shrink:0}.app.connection-mode .connection-view{display:block;flex:1;min-height:0;overflow:auto;padding:20px 9px 105px}.connection-kicker{font-size:9px}.connection-page-title{font-size:20px;margin:7px 0 18px}.connection-card{padding:22px 17px;border-radius:20px}.connection-card h2{font-size:18px;margin-bottom:13px}.connection-intro{font-size:13px;line-height:1.65;margin-bottom:18px}.connection-label{font-size:13px}.connection-input,.connection-select{height:48px;font-size:15px}.connection-secret-row{grid-template-columns:minmax(0,1fr) 84px;gap:7px}.connection-show{height:48px;font-size:13px}.connection-actions{gap:8px}.connection-action{min-height:44px;padding:0 14px;font-size:13px}.connection-log{max-height:140px}.mobile-nav{position:fixed;z-index:30;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-around;gap:4px;padding:8px 8px calc(10px + env(safe-area-inset-bottom));border-top:1px solid rgba(122,145,173,.17);background:rgba(5,11,18,.97);backdrop-filter:blur(18px)}.mobile-nav button{min-width:0;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:48px;border:0;border-radius:10px;background:transparent;color:#72849b;font-size:10px;font-weight:650;cursor:pointer}.mobile-nav button .nav-icon{font-size:20px;line-height:1}.mobile-nav button.active{color:#aee8ec}.mobile-nav button.active .nav-icon{color:#65cbd5}.app:not(.connection-mode){padding-bottom:75px}.app:not(.connection-mode) .statusbar{margin-bottom:72px}}
+    @media(max-width:420px){.view-switch button{padding:0 7px}.connection-card{padding:20px 14px}.connection-actions .connection-action{flex:1}.connection-options{align-items:flex-start;flex-direction:column}}
+
+  </style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">N</div><div><div class="brand-name">NORTHSTAR</div><div class="brand-sub">PERSONAL TRADING DESK</div></div></div>
+    <div class="view-switch" aria-label="Điều hướng workspace">
+      <button type="button" id="nav-chart" class="active">Chart</button>
+      <button type="button" id="nav-connection">Connection</button>
+    </div>
+    <div class="divider-v"></div>
+    <form class="symbol-form" id="symbol-form">
+      <label class="symbol-wrap"><span>⌕</span><input id="symbol-input" class="symbol-input" autocomplete="off" spellcheck="false" placeholder="TradingView symbol" value="CME_MINI:MNQ1!" /></label>
+      <button class="btn primary" type="submit">Open</button>
+    </form>
+    <div class="top-spacer"></div>
+    <span class="work-label">WORKSPACE</span>
+    <select class="workspace-picker" id="workspace-picker" aria-label="Chọn workspace"></select>
+    <button class="btn small ghost" id="new-layout" title="Tạo workspace mới">＋</button>
+    <button class="btn small ghost" id="rename-layout" title="Đổi tên workspace">✎</button>
+    <button class="btn small ghost" id="delete-layout" title="Xóa workspace">×</button>
+    <button class="btn small" id="save-layout" title="Lưu workspace">Save</button>
+    <div class="save-state" id="save-state"><span class="save-dot"></span><span>LOCAL SAVED</span></div>
+    <span class="paper-badge">PAPER MODE</span>
+  </header>
+
+  <nav class="toolbar" aria-label="Chart controls">
+    <span class="toolbar-label">TIME</span>
+    <div id="timeframes" style="display:flex;align-items:center;gap:2px"></div>
+    <span class="tool-sep"></span><span class="toolbar-label">STYLE</span>
+    <select id="chart-style" aria-label="Kiểu biểu đồ"><option value="1">Candles</option><option value="0">Bars</option><option value="2">Line</option><option value="3">Area</option></select>
+    <span class="tool-sep"></span><span class="toolbar-label">INDICATORS</span>
+    <div id="studies" style="display:flex;align-items:center;gap:2px"></div>
+    <span class="tool-sep"></span><span class="toolbar-label">CHART</span>
+    <button class="btn small ghost" id="reload-chart">↻ Refresh</button>
+  </nav>
+
+  <main class="workspace">
+    <aside class="sidebar">
+      <div class="section-head"><span>WATCHLIST</span><span class="count" id="watch-count">06</span></div>
+      <div class="watchlist" id="watchlist"></div>
+      <div class="sidebar-actions"><button class="btn small" id="add-symbol">＋ Add symbol</button></div>
+      <div class="sidebar-note">Chọn mã để tải chart. Mã tùy chỉnh dùng định dạng TradingView, ví dụ CME_MINI:MNQ1!.</div>
+    </aside>
+
+    <section class="center">
+      <div class="chart-title-row">
+        <div class="instrument-badge" id="instrument-badge">MNQ</div>
+        <div><div class="instrument-title" id="instrument-title">Micro E-mini Nasdaq-100 · Continuous</div><div class="instrument-sub" id="instrument-subtitle">CME_MINI:MNQ1! · Futures</div></div>
+        <div class="chart-pills"><span class="pill">TRADINGVIEW CHART</span><span class="pill blue" id="current-interval">5 MIN</span></div>
+      </div>
+      <div class="chart-frame"><div class="chart-loading" id="chart-loading">LOADING TRADINGVIEW CHART…</div><div id="chart-mount"></div></div>
+    </section>
+
+    <aside class="ticket">
+      <div class="ticket-inner">
+        <div class="panel-title"><span>ORDER TICKET</span><span class="panel-subtle">SIMULATED EXECUTION</span></div>
+        <div class="account-grid">
+          <div class="metric"><div class="metric-label">ACCOUNT BALANCE</div><div class="metric-value" id="balance-metric">$50,000.00</div></div>
+          <div class="metric"><div class="metric-label">EQUITY</div><div class="metric-value" id="equity-metric">$50,000.00</div></div>
+          <div class="metric"><div class="metric-label">OPEN P&amp;L</div><div class="metric-value" id="open-pnl-metric">$0.00</div></div>
+          <div class="metric"><div class="metric-label">REALIZED P&amp;L</div><div class="metric-value" id="realized-metric">$0.00</div></div>
+        </div>
+        <div class="panel-title"><span>PLACE ORDER</span><span class="panel-subtle" id="ticket-symbol">MNQ</span></div>
+        <div class="side-switch"><button class="side-btn buy active" id="buy-side">BUY / LONG</button><button class="side-btn sell" id="sell-side">SELL / SHORT</button></div>
+        <div class="field-label"><label for="order-type">ORDER TYPE</label><span class="field-note">Paper only</span></div>
+        <select class="field-select" id="order-type"><option value="market">Market</option><option value="limit">Limit</option><option value="stop">Stop</option></select>
+        <div class="field-label"><label for="quantity">QUANTITY</label><span class="field-note">Contracts</span></div>
+        <input class="field" id="quantity" type="number" min="1" max="1000" step="1" value="1" />
+        <div class="field-label"><label for="mark-price">SIMULATED MARK PRICE</label><span class="field-note">Not live data</span></div>
+        <div class="price-box"><input class="field" id="mark-price" type="number" min="0.00001" step="0.25" value="25000" /><button class="btn" id="update-price">Update</button></div>
+        <div id="trigger-field" hidden><div class="field-label"><label for="trigger-price" id="trigger-label">LIMIT PRICE</label><span class="field-note">USD price</span></div><input class="field" id="trigger-price" type="number" min="0.00001" step="0.25" /></div>
+        <div class="order-summary" id="order-summary">A market order will be filled immediately at the simulated mark price. Futures point value is applied to paper P&amp;L.</div>
+        <button class="submit-order" id="submit-order">BUY 1 MNQ</button>
+        <div class="paper-disclaimer">Paper trading only. No broker connection, no exchange routing, no real funds. Mark price must be entered or updated manually; pending orders trigger against this simulated price.</div>
+      </div>
+    </aside>
+
+    <section class="dock">
+      <div class="dock-tabs">
+        <button class="dock-tab active" data-tab="positions">Positions <span class="tab-count" id="positions-count">0</span></button>
+        <button class="dock-tab" data-tab="orders">Orders <span class="tab-count" id="orders-count">0</span></button>
+        <button class="dock-tab" data-tab="history">Executions</button>
+        <button class="dock-tab" data-tab="account">Account</button>
+      </div>
+      <div class="dock-content" id="dock-content"></div>
+    </section>
+  </main>
+
+  <section class="connection-view" id="connection-view" hidden aria-labelledby="connection-page-title">
+    <div class="connection-inner">
+      <div class="connection-kicker">NORTHSTAR / WORKSPACE</div>
+      <h1 class="connection-page-title" id="connection-page-title">Kết nối cTrader</h1>
+      <div class="connection-card">
+        <h2>Kết nối cTrader Open API</h2>
+        <p class="connection-intro">Nhập thông tin ứng dụng cTrader Open API của mày (Client ID, Client Secret lấy ở trang Applications của Spotware; Access Token được cấp qua OAuth cho tài khoản cần dùng). NORTHSTAR kết nối trực tiếp tới cTrader qua WebSocket JSON. Nên dùng Access Token có quyền accounts (view-only) cho giai đoạn lấy dữ liệu.</p>
+        <form class="connection-form" id="ctrader-form" autocomplete="off">
+          <div class="connection-field">
+            <label class="connection-label" for="ctrader-client-id">Client ID</label>
+            <input class="connection-input" id="ctrader-client-id" name="clientId" type="text" spellcheck="false" autocapitalize="off" placeholder="Nhập Client ID" required />
+          </div>
+          <div class="connection-field">
+            <label class="connection-label" for="ctrader-client-secret">Client Secret</label>
+            <div class="connection-secret-row"><input class="connection-input" id="ctrader-client-secret" name="clientSecret" type="password" spellcheck="false" autocapitalize="off" placeholder="Nhập Client Secret" required /><button class="connection-show" type="button" data-reveal="ctrader-client-secret">Hiện</button></div>
+          </div>
+          <div class="connection-field">
+            <label class="connection-label" for="ctrader-access-token">Access Token</label>
+            <div class="connection-secret-row"><input class="connection-input" id="ctrader-access-token" name="accessToken" type="password" spellcheck="false" autocapitalize="off" placeholder="Dán Access Token" required /><button class="connection-show" type="button" data-reveal="ctrader-access-token">Hiện</button></div>
+          </div>
+          <div class="connection-field">
+            <label class="connection-label" for="ctrader-account-id">Account ID (ctidTraderAccountId) <span style="font-weight:400;color:#73869d">(tuỳ chọn; để trống = tài khoản đầu tiên được cấp quyền)</span></label>
+            <input class="connection-input" id="ctrader-account-id" name="accountId" type="text" inputmode="numeric" spellcheck="false" placeholder="Nhập ctidTraderAccountId; nếu chỉ có Trader Login thì để trống" />
+          </div>
+          <div class="connection-field">
+            <label class="connection-label" for="ctrader-environment">Môi trường</label>
+            <select class="connection-select" id="ctrader-environment" name="environment">
+              <option value="auto">Tự nhận (theo tài khoản)</option>
+              <option value="demo">Demo</option>
+              <option value="live">Live</option>
+            </select>
+          </div>
+          <div class="connection-options">
+            <label class="remember-setting"><input type="checkbox" id="ctrader-remember" /> Ghi nhớ cấu hình trên thiết bị này</label>
+            <span class="connection-env-note">Chỉ xác thực tài khoản · chưa gửi lệnh</span>
+          </div>
+          <div class="connection-actions">
+            <button class="connection-action primary" id="ctrader-connect" type="submit">Lưu &amp; kết nối</button>
+            <button class="connection-action" id="ctrader-disconnect" type="button" disabled>Ngắt kết nối</button>
+            <button class="connection-action danger" id="ctrader-clear" type="button">Xoá key</button>
+          </div>
+        </form>
+        <div class="connection-status" id="ctrader-status" data-state="idle" role="status" aria-live="polite"><span class="connection-status-dot"></span><span id="ctrader-status-text">Chưa kết nối cTrader.</span></div>
+        <div class="connection-account" id="ctrader-account"><span>Tài khoản:</span><code id="ctrader-account-value">—</code><span id="ctrader-account-environment"></span></div>
+        <div class="connection-log" id="ctrader-log" aria-live="polite">[NORTHSTAR] Sẵn sàng nhận cấu hình cTrader.</div>
+        <p class="connection-security"><strong>Bảo mật:</strong> mặc định cấu hình chỉ tồn tại trong phiên trình duyệt hiện tại. Chỉ bật “Ghi nhớ” trên thiết bị cá nhân. Không commit Client Secret/Access Token vào GitHub, mã nguồn hoặc ảnh chụp. Đây là kết nối trực tiếp từ trình duyệt; nếu muốn triển khai công khai cho nhiều người dùng, nên chuyển phần giữ bí mật sang backend.</p>
+      </div>
+    </div>
+  </section>
+  <nav class="mobile-nav" aria-label="Điều hướng chính">
+    <button type="button" id="mobile-watchlist"><span class="nav-icon">⌖</span><span>Markets</span></button>
+    <button type="button" id="mobile-chart" class="active"><span class="nav-icon">⌁</span><span>Chart</span></button>
+    <button type="button" id="mobile-paper"><span class="nav-icon">▤</span><span>Paper</span></button>
+    <button type="button" id="mobile-connection"><span class="nav-icon">♧</span><span>Connection</span></button>
+  </nav>
+  <footer class="statusbar"><div class="status-left"><span class="status-online"><i></i> LOCAL ENGINE READY</span><span id="clock">--:--:-- ICT</span><span>DATA: TRADINGVIEW EMBED</span></div><div class="status-right"><span id="storage-status">SAVED IN THIS BROWSER</span><span>·</span><span>NO BROKER CONNECTION</span></div></footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog id="info-dialog"><div class="dialog-head"><span id="dialog-title">NORTHSTAR</span><button class="btn small ghost" id="dialog-close">✕</button></div><div class="dialog-body" id="dialog-body"></div><div class="dialog-actions"><button class="btn primary" id="dialog-ok">Got it</button></div></dialog>
+
+<script>
+(() => {
+  'use strict';
+  const STORAGE_KEY = 'northstar-personal-desk-v2';
+  const markets = [
+    {short:'MNQ',symbol:'CME_MINI:MNQ1!',name:'Micro E-mini Nasdaq-100 · Continuous',type:'Futures',multiplier:2,seed:25000},
+    {short:'NQ',symbol:'CME_MINI:NQ1!',name:'E-mini Nasdaq-100 · Continuous',type:'Futures',multiplier:20,seed:25000},
+    {short:'MES',symbol:'CME_MINI:MES1!',name:'Micro E-mini S&P 500 · Continuous',type:'Futures',multiplier:5,seed:7000},
+    {short:'ES',symbol:'CME_MINI:ES1!',name:'E-mini S&P 500 · Continuous',type:'Futures',multiplier:50,seed:7000},
+    {short:'CL',symbol:'NYMEX:CL1!',name:'Light Crude Oil · Continuous',type:'Futures',multiplier:1000,seed:60},
+    {short:'GC',symbol:'COMEX:GC1!',name:'Gold · Continuous',type:'Futures',multiplier:100,seed:4200}
+  ];
+  const timeframes = [{v:'1',label:'1m'},{v:'3',label:'3m'},{v:'5',label:'5m'},{v:'15',label:'15m'},{v:'60',label:'1H'},{v:'240',label:'4H'},{v:'D',label:'1D'}];
+  const studyCatalog = [
+    {id:'Volume@tv-basicstudies',label:'VOL'},
+    {id:'MASimple@tv-basicstudies',label:'MA'},
+    {id:'RSI@tv-basicstudies',label:'RSI'},
+    {id:'MACD@tv-basicstudies',label:'MACD'}
+  ];
+  const defaultSymbol = 'CME_MINI:MNQ1!';
+  const $ = id => document.getElementById(id);
+  const safeParse = value => { try { return JSON.parse(value); } catch { return null; } };
+  const id = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2,7)}`;
+  const money = n => `${n < 0 ? '-$' : '$'}${Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}`;
+  const num = (n, digits=2) => Number(n).toLocaleString('en-US',{minimumFractionDigits:digits,maximumFractionDigits:digits});
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const marketFor = symbol => markets.find(m => m.symbol.toUpperCase() === String(symbol).toUpperCase());
+  const symbolShort = symbol => marketFor(symbol)?.short || String(symbol).split(':').pop().replace(/1!$/,'').slice(0,8);
+  const multiplierFor = symbol => marketFor(symbol)?.multiplier || 1;
+  const seedFor = symbol => marketFor(symbol)?.seed || 100;
+
+  function freshState(){
+    const firstLayout = {id:'main',name:'Main',symbol:defaultSymbol,interval:'5',style:'1',studies:['Volume@tv-basicstudies']};
+    return {
+      currentSymbol:defaultSymbol,interval:'5',style:'1',studies:['Volume@tv-basicstudies'],watchlist:markets.map(m=>m.symbol),
+      layouts:[firstLayout],activeLayoutId:'main',
+      paper:{startingBalance:50000,balance:50000,realizedPnl:0,positions:[],orders:[],history:[],markPrices:{[defaultSymbol]:25000}}
+    };
+  }
+  function loadState(){
+    const parsed = safeParse(localStorage.getItem(STORAGE_KEY));
+    if(!parsed || typeof parsed !== 'object') return freshState();
+    const base = freshState();
+    const state = {...base,...parsed};
+    state.paper = {...base.paper,...(parsed.paper||{})};
+    state.layouts = Array.isArray(parsed.layouts)&&parsed.layouts.length ? parsed.layouts : base.layouts;
+    state.watchlist = Array.isArray(parsed.watchlist)&&parsed.watchlist.length ? parsed.watchlist : base.watchlist;
+    state.studies = Array.isArray(parsed.studies) ? parsed.studies : base.studies;
+    state.paper.positions = Array.isArray(state.paper.positions)?state.paper.positions:[];
+    state.paper.orders = Array.isArray(state.paper.orders)?state.paper.orders:[];
+    state.paper.history = Array.isArray(state.paper.history)?state.paper.history:[];
+    state.paper.markPrices = state.paper.markPrices && typeof state.paper.markPrices==='object' ? state.paper.markPrices : {[defaultSymbol]:25000};
+    if(!state.layouts.some(x=>x.id===state.activeLayoutId)) state.activeLayoutId=state.layouts[0].id;
+    return state;
+  }
+  let state = loadState();
+  let orderSide = 'buy';
+  let activeTab = 'positions';
+  let toastTimer;
+  let widgetTimer;
+
+  function persist(){
+    try { localStorage.setItem(STORAGE_KEY,JSON.stringify(state)); $('storage-status').textContent='SAVED IN THIS BROWSER'; $('save-state').style.opacity='1'; }
+    catch(err){ $('storage-status').textContent='LOCAL STORAGE UNAVAILABLE'; console.warn('Could not save state',err); }
+  }
+  function toast(message){
+    const node=$('toast');node.textContent=message;node.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>node.classList.remove('show'),2600);
+  }
+  function showDialog(title,body){$('dialog-title').textContent=title;$('dialog-body').textContent=body;$('info-dialog').showModal();}
+
+  function activeLayout(){return state.layouts.find(x=>x.id===state.activeLayoutId)||state.layouts[0];}
+  function syncLayout(){
+    const layout=activeLayout(); if(!layout) return;
+    Object.assign(layout,{symbol:state.currentSymbol,interval:state.interval,style:state.style,studies:[...state.studies]});
+    persist(); renderLayoutPicker();
+  }
+  function renderLayoutPicker(){
+    const picker=$('workspace-picker');picker.replaceChildren();
+    state.layouts.forEach(layout=>{const opt=document.createElement('option');opt.value=layout.id;opt.textContent=layout.name;picker.appendChild(opt)});
+    picker.value=state.activeLayoutId;
+  }
+  function renderTimeframes(){
+    const host=$('timeframes');host.replaceChildren();
+    timeframes.forEach(tf=>{const b=document.createElement('button');b.type='button';b.className='time-btn'+(state.interval===tf.v?' active':'');b.textContent=tf.label;b.addEventListener('click',()=>{state.interval=tf.v;syncLayout();renderTimeframes();$('current-interval').textContent=`${tf.label.toUpperCase()} CHART`;loadChart()});host.appendChild(b)});
+  }
+  function renderStudies(){
+    const host=$('studies');host.replaceChildren();
+    studyCatalog.forEach(study=>{const b=document.createElement('button');b.type='button';b.className='study-btn'+(state.studies.includes(study.id)?' active':'');b.textContent=study.label;b.title=`Toggle ${study.label}`;b.addEventListener('click',()=>{state.studies=state.studies.includes(study.id)?state.studies.filter(x=>x!==study.id):[...state.studies,study.id];syncLayout();renderStudies();loadChart()});host.appendChild(b)});
+  }
+  function renderWatchlist(){
+    const host=$('watchlist');host.replaceChildren();
+    state.watchlist.forEach(symbol=>{
+      const market=marketFor(symbol);const b=document.createElement('button');b.type='button';b.className='watch-item'+(symbol===state.currentSymbol?' active':'');
+      const icon=document.createElement('span');icon.className='watch-icon';icon.textContent=symbolShort(symbol);
+      const meta=document.createElement('span');meta.className='watch-meta';meta.innerHTML=`<span class="watch-symbol">${esc(symbolShort(symbol))}</span><span class="watch-name">${esc(market?market.name.split(' · ')[0]:symbol)}</span>`;
+      b.append(icon,meta);
+      if(!market){const remove=document.createElement('span');remove.className='watch-remove';remove.textContent='×';remove.title='Remove from watchlist';remove.addEventListener('click',e=>{e.stopPropagation();state.watchlist=state.watchlist.filter(x=>x!==symbol);persist();renderWatchlist()});b.appendChild(remove)}
+      b.addEventListener('click',()=>selectSymbol(symbol));host.appendChild(b);
+    });
+    $('watch-count').textContent=String(state.watchlist.length).padStart(2,'0');
+  }
+  function updateInstrument(){
+    const market=marketFor(state.currentSymbol);$('symbol-input').value=state.currentSymbol;
+    $('instrument-badge').textContent=market?market.short:'CUSTOM';
+    $('instrument-title').textContent=market?market.name:state.currentSymbol;
+    $('instrument-subtitle').textContent=`${state.currentSymbol} · ${market?market.type:'TradingView symbol'}`;
+    $('ticket-symbol').textContent=symbolShort(state.currentSymbol);
+    $('current-interval').textContent=`${(timeframes.find(x=>x.v===state.interval)?.label||state.interval).toUpperCase()} CHART`;
+  }
+  function selectSymbol(symbol){
+    const clean=String(symbol||'').trim().toUpperCase();
+    if(!clean||clean.length>50||!/^[A-Z0-9_.!:-]+$/.test(clean)){toast('Mã không hợp lệ. Ví dụ CME_MINI:MNQ1!');return}
+    state.currentSymbol=clean;if(!state.watchlist.includes(clean))state.watchlist.unshift(clean);
+    if(state.paper.markPrices[clean]==null)state.paper.markPrices[clean]=seedFor(clean);
+    syncLayout();updateInstrument();renderWatchlist();renderTicket();loadChart();toast(`Đã mở ${clean}`);
+  }
+  function loadChart(){
+    clearTimeout(widgetTimer);$('chart-loading').style.display='grid';const mount=$('chart-mount');mount.replaceChildren();
+    const container=document.createElement('div');container.className='tradingview-widget-container';
+    const widget=document.createElement('div');widget.className='tradingview-widget-container__widget';
+    const credit=document.createElement('div');credit.className='tradingview-widget-copyright';
+    const link=document.createElement('a');link.href=`https://www.tradingview.com/symbols/${encodeURIComponent(state.currentSymbol).replace(/%3A/g,'-')}/`;link.target='_blank';link.rel='noopener nofollow';link.textContent=`${state.currentSymbol} chart`;
+    const by=document.createElement('span');by.textContent=' by TradingView';credit.append(link,by);
+    const script=document.createElement('script');script.type='text/javascript';script.async=true;script.src='https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
+    script.textContent=JSON.stringify({autosize:true,symbol:state.currentSymbol,interval:state.interval,timezone:'Asia/Bangkok',theme:'dark',style:state.style,locale:'en',backgroundColor:'#0b1119',gridColor:'rgba(130,150,175,0.10)',hide_top_toolbar:false,hide_legend:false,hide_side_toolbar:false,allow_symbol_change:false,save_image:true,withdateranges:true,hide_volume:false,details:false,hotlist:false,calendar:false,studies:state.studies,support_host:'https://www.tradingview.com'});
+    widget.appendChild(script);container.append(widget,credit);mount.appendChild(container);
+    widgetTimer=setTimeout(()=>$('chart-loading').style.display='none',2200);
+  }
+
+  function markPrice(symbol=state.currentSymbol){return Number(state.paper.markPrices[symbol]??seedFor(symbol));}
+  function setMarkPrice(symbol,price){state.paper.markPrices[symbol]=price;}
+  function getPosition(symbol){return state.paper.positions.find(p=>p.symbol===symbol)||null;}
+  function openPnl(position){return (markPrice(position.symbol)-position.avgPrice)*position.qty*multiplierFor(position.symbol);}
+  function totalOpenPnl(){return state.paper.positions.reduce((sum,p)=>sum+openPnl(p),0)}
+  function equity(){return state.paper.balance+totalOpenPnl()}
+  function renderMetrics(){
+    const open=totalOpenPnl();$('balance-metric').textContent=money(state.paper.balance);$('equity-metric').textContent=money(equity());$('open-pnl-metric').textContent=money(open);$('realized-metric').textContent=money(state.paper.realizedPnl);
+    $('open-pnl-metric').className='metric-value '+(open>0?'positive':open<0?'negative':'');$('realized-metric').className='metric-value '+(state.paper.realizedPnl>0?'positive':state.paper.realizedPnl<0?'negative':'');
+  }
+  function renderTicket(){
+    const price=markPrice();$('mark-price').value=String(price);$('quantity').value=$('quantity').value||'1';
+    const type=$('order-type').value;const trigger=$('trigger-field');trigger.hidden=type==='market';$('trigger-label').textContent=type==='limit'?'LIMIT PRICE':'STOP PRICE';
+    if(type!=='market'&&!$('trigger-price').value)$('trigger-price').value=String(price);
+    $('buy-side').classList.toggle('active',orderSide==='buy');$('sell-side').classList.toggle('active',orderSide==='sell');
+    $('submit-order').className='submit-order'+(orderSide==='sell'?' sell':'');$('submit-order').textContent=`${orderSide==='buy'?'BUY / LONG':'SELL / SHORT'} ${$('quantity').value||1} ${symbolShort(state.currentSymbol)}`;
+    renderOrderSummary();renderMetrics();
+  }
+  function renderOrderSummary(){
+    const qty=Math.max(0,Number($('quantity').value)||0),price=markPrice(),side=orderSide==='buy'?'Buy':'Sell',type=$('order-type').value;
+    const multiplier=multiplierFor(state.currentSymbol);const cost=qty*price*multiplier;
+    const typeText=type==='market'?'will fill immediately':type==='limit'?'will wait until the simulated mark reaches the limit':'will wait until the simulated mark triggers the stop';
+    $('order-summary').innerHTML=`<strong>${side} ${qty||0} ${esc(symbolShort(state.currentSymbol))}</strong> · ${type.toUpperCase()}<br>${typeText}. Point value: <strong>${money(multiplier)} / point / contract</strong>. Ref. notional: ${money(cost)}.`;
+  }
+  function applyOrderFill(order,price,kind='Filled'){
+    const signed=order.side==='buy'?order.qty:-order.qty;let position=getPosition(order.symbol);let realized=0;
+    if(!position){position={id:id(),symbol:order.symbol,qty:0,avgPrice:0};state.paper.positions.push(position)}
+    const oldQty=position.qty;
+    if(oldQty===0||Math.sign(oldQty)===Math.sign(signed)){
+      const total=Math.abs(oldQty)+Math.abs(signed);position.avgPrice=total?((Math.abs(oldQty)*position.avgPrice+Math.abs(signed)*price)/total):price;position.qty=oldQty+signed;
+    }else{
+      const closed=Math.min(Math.abs(oldQty),Math.abs(signed));realized=(price-position.avgPrice)*closed*Math.sign(oldQty)*multiplierFor(order.symbol);
+      const newQty=oldQty+signed;
+      if(newQty===0){position.qty=0;position.avgPrice=0}
+      else if(Math.sign(newQty)!==Math.sign(oldQty)){position.qty=newQty;position.avgPrice=price}
+      else{position.qty=newQty}
+    }
+    state.paper.positions=state.paper.positions.filter(p=>p.qty!==0);
+    state.paper.balance+=realized;state.paper.realizedPnl+=realized;
+    state.paper.history.unshift({id:id(),symbol:order.symbol,side:order.side,qty:order.qty,price,realized,orderType:order.orderType,kind,time:new Date().toISOString()});
+    if(state.paper.history.length>500)state.paper.history.length=500;
+    persist();renderDock();renderMetrics();
+    return realized;
+  }
+  function placeOrder(){
+    const qty=Number($('quantity').value),type=$('order-type').value,price=markPrice(),trigger=Number($('trigger-price').value);
+    if(!Number.isInteger(qty)||qty<1||qty>1000){toast('Quantity phải là số nguyên từ 1 đến 1000.');return}
+    if(!(price>0)&&type==='market'){toast('Hãy nhập simulated mark price hợp lệ trước.');return}
+    const order={id:id(),symbol:state.currentSymbol,side:orderSide,qty,orderType:type,price:type==='market'?price:trigger,status:'Working',time:new Date().toISOString()};
+    if(type!=='market'&&(!(trigger>0)||!Number.isFinite(trigger))){toast('Nhập mức giá Limit/Stop hợp lệ.');return}
+    if(type==='market'){
+      const realized=applyOrderFill(order,price);toast(`Market ${orderSide.toUpperCase()} filled @ ${num(price)} · Realized ${money(realized)}`);
+    }else{
+      state.paper.orders.unshift(order);persist();renderDock();toast(`${type.toUpperCase()} order đã được đặt vào hàng chờ.`);evaluatePendingOrders(state.currentSymbol);
+    }
+    renderTicket();
+  }
+  function orderTriggered(order,price){
+    if(order.orderType==='limit')return order.side==='buy'?price<=order.price:price>=order.price;
+    if(order.orderType==='stop')return order.side==='buy'?price>=order.price:price<=order.price;
+    return false;
+  }
+  function evaluatePendingOrders(symbol){
+    const price=markPrice(symbol);const triggered=state.paper.orders.filter(o=>o.symbol===symbol&&orderTriggered(o,price));
+    if(!triggered.length)return;
+    const triggerIds=new Set(triggered.map(o=>o.id));state.paper.orders=state.paper.orders.filter(o=>!triggerIds.has(o.id));
+    triggered.forEach(o=>applyOrderFill(o,price,'Triggered'));persist();renderDock();toast(`${triggered.length} pending order(s) triggered at ${num(price)}.`);
+  }
+  function updateMarkPrice(){
+    const price=Number($('mark-price').value);if(!Number.isFinite(price)||price<=0){toast('Giá mô phỏng phải lớn hơn 0.');return}
+    setMarkPrice(state.currentSymbol,price);persist();evaluatePendingOrders(state.currentSymbol);renderTicket();renderDock();toast(`Đã cập nhật simulated price: ${num(price)}`);
+  }
+  function cancelOrder(orderId){state.paper.orders=state.paper.orders.filter(o=>o.id!==orderId);persist();renderDock();toast('Đã hủy lệnh chờ.');}
+  function closePosition(symbol){
+    const p=getPosition(symbol);if(!p)return;
+    const order={id:id(),symbol,side:p.qty>0?'sell':'buy',qty:Math.abs(p.qty),orderType:'market'};
+    const realized=applyOrderFill(order,markPrice(symbol),'Closed');toast(`Đã đóng ${symbolShort(symbol)} · Realized ${money(realized)}`);renderTicket();
+  }
+  function resetPaper(){
+    if(!confirm('Reset paper account về $50,000? Vị thế, lệnh chờ và lịch sử sẽ bị xóa.'))return;
+    const prices={...state.paper.markPrices};state.paper={startingBalance:50000,balance:50000,realizedPnl:0,positions:[],orders:[],history:[],markPrices:prices};persist();renderTicket();renderDock();toast('Paper account đã được reset.');
+  }
+
+  function renderDock(){
+    $('positions-count').textContent=state.paper.positions.length;$('orders-count').textContent=state.paper.orders.length;
+    document.querySelectorAll('.dock-tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===activeTab));
+    const host=$('dock-content');
+    if(activeTab==='positions'){
+      if(!state.paper.positions.length){host.innerHTML='<div class="empty-state">No open positions · Paper orders will appear here</div>';return}
+      host.innerHTML=`<table class="dock-table"><thead><tr><th>CONTRACT</th><th>POSITION</th><th>QTY</th><th>AVG PRICE</th><th>MARK</th><th>OPEN P&amp;L</th><th>POINT VALUE</th><th>ACTION</th></tr></thead><tbody>${state.paper.positions.map(p=>{const pnl=openPnl(p);return `<tr><td>${esc(p.symbol)}</td><td class="${p.qty>0?'text-green':'text-red'}">${p.qty>0?'LONG':'SHORT'}</td><td>${Math.abs(p.qty)}</td><td>${num(p.avgPrice)}</td><td>${num(markPrice(p.symbol))}</td><td class="${pnl>0?'text-green':pnl<0?'text-red':''}">${money(pnl)}</td><td>${money(multiplierFor(p.symbol))}</td><td><button class="row-action close" data-close="${esc(p.symbol)}">Close</button></td></tr>`}).join('')}</tbody></table>`;
+      host.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closePosition(b.dataset.close)));
+    }else if(activeTab==='orders'){
+      if(!state.paper.orders.length){host.innerHTML='<div class="empty-state">No working orders</div>';return}
+      host.innerHTML=`<table class="dock-table"><thead><tr><th>CONTRACT</th><th>TYPE</th><th>SIDE</th><th>QTY</th><th>TRIGGER PRICE</th><th>STATUS</th><th>TIME</th><th>ACTION</th></tr></thead><tbody>${state.paper.orders.map(o=>`<tr><td>${esc(o.symbol)}</td><td>${o.orderType.toUpperCase()}</td><td class="${o.side==='buy'?'text-green':'text-red'}">${o.side.toUpperCase()}</td><td>${o.qty}</td><td>${num(o.price)}</td><td>${o.status}</td><td>${new Date(o.time).toLocaleTimeString('vi-VN',{hour12:false})}</td><td><button class="row-action" data-cancel="${o.id}">Cancel</button></td></tr>`).join('')}</tbody></table>`;
+      host.querySelectorAll('[data-cancel]').forEach(b=>b.addEventListener('click',()=>cancelOrder(b.dataset.cancel)));
+    }else if(activeTab==='history'){
+      if(!state.paper.history.length){host.innerHTML='<div class="empty-state">No executions yet</div>';return}
+      host.innerHTML=`<table class="dock-table"><thead><tr><th>TIME</th><th>CONTRACT</th><th>TYPE</th><th>SIDE</th><th>QTY</th><th>FILL PRICE</th><th>REALIZED P&amp;L</th></tr></thead><tbody>${state.paper.history.map(h=>`<tr><td>${new Date(h.time).toLocaleString('vi-VN',{hour12:false})}</td><td>${esc(h.symbol)}</td><td>${esc(h.orderType.toUpperCase())}${h.kind==='Triggered'?' · TRIGGERED':h.kind==='Closed'?' · CLOSE':''}</td><td class="${h.side==='buy'?'text-green':'text-red'}">${h.side.toUpperCase()}</td><td>${h.qty}</td><td>${num(h.price)}</td><td class="${h.realized>0?'text-green':h.realized<0?'text-red':''}">${money(h.realized)}</td></tr>`).join('')}</tbody></table>`;
+    }else{
+      const open=totalOpenPnl();host.innerHTML=`<div class="account-view"><div class="account-card"><div class="label">STARTING BALANCE</div><div class="value">${money(state.paper.startingBalance)}</div></div><div class="account-card"><div class="label">CURRENT BALANCE</div><div class="value">${money(state.paper.balance)}</div></div><div class="account-card"><div class="label">UNREALIZED P&amp;L</div><div class="value ${open>0?'text-green':open<0?'text-red':''}">${money(open)}</div></div><div class="account-card"><div class="label">EQUITY</div><div class="value">${money(equity())}</div></div></div><div class="account-actions"><span>Simulation uses manually entered mark prices and simplified contract point values.</span><button class="btn small danger" id="reset-paper">Reset paper account</button></div>`;
+      $('reset-paper').addEventListener('click',resetPaper);
+    }
+  }
+
+  function createLayout(){
+    const name=prompt('Tên workspace mới:',`Workspace ${state.layouts.length+1}`);if(!name||!name.trim())return;
+    const layout={id:id(),name:name.trim().slice(0,28),symbol:state.currentSymbol,interval:state.interval,style:state.style,studies:[...state.studies]};
+    state.layouts.push(layout);state.activeLayoutId=layout.id;persist();renderLayoutPicker();toast(`Đã tạo workspace ${layout.name}`);
+  }
+  function switchLayout(layoutId){
+    const layout=state.layouts.find(x=>x.id===layoutId);if(!layout)return;
+    state.activeLayoutId=layout.id;state.currentSymbol=layout.symbol||defaultSymbol;state.interval=layout.interval||'5';state.style=layout.style||'1';state.studies=Array.isArray(layout.studies)?layout.studies:['Volume@tv-basicstudies'];
+    if(!state.watchlist.includes(state.currentSymbol))state.watchlist.unshift(state.currentSymbol);
+    if(state.paper.markPrices[state.currentSymbol]==null)state.paper.markPrices[state.currentSymbol]=seedFor(state.currentSymbol);
+    persist();renderLayoutPicker();renderTimeframes();renderStudies();$('chart-style').value=state.style;updateInstrument();renderWatchlist();renderTicket();loadChart();toast(`Workspace: ${layout.name}`);
+  }
+  function renameLayout(){const layout=activeLayout();const name=prompt('Đổi tên workspace:',layout.name);if(!name||!name.trim())return;layout.name=name.trim().slice(0,28);persist();renderLayoutPicker();toast('Đã đổi tên workspace.');}
+  function deleteLayout(){
+    if(state.layouts.length<=1){toast('Cần giữ lại ít nhất một workspace.');return}
+    const layout=activeLayout();if(!confirm(`Xóa workspace “${layout.name}”?`))return;
+    state.layouts=state.layouts.filter(x=>x.id!==layout.id);state.activeLayoutId=state.layouts[0].id;switchLayout(state.activeLayoutId);
+  }
+  function addSymbol(){const raw=prompt('Nhập mã TradingView để thêm vào watchlist:','CME_MINI:MNQ1!');if(!raw)return;const clean=raw.trim().toUpperCase();if(!/^[A-Z0-9_.!:-]{1,50}$/.test(clean)){toast('Mã không hợp lệ.');return}if(!state.watchlist.includes(clean))state.watchlist.push(clean);if(state.paper.markPrices[clean]==null)state.paper.markPrices[clean]=seedFor(clean);persist();renderWatchlist();toast(`Đã thêm ${clean}`);}
+
+
+  // cTrader Open API JSON over WebSocket. Credentials are never embedded in source code.
+  const CTRADER_SESSION_KEY = 'northstar-ctrader-session-v1';
+  const CTRADER_REMEMBER_KEY = 'northstar-ctrader-remember-v1';
+  let ctraderSocket = null;
+  let ctraderHeartbeat = null;
+  let ctraderTimeout = null;
+  let ctraderConfig = null;
+  let ctraderEnvironment = null;
+  let ctraderPhase = 'idle';
+  let ctraderManualClose = false;
+  let ctraderAutoSwitched = false;
+  let ctraderSelectedAccount = null;
+  let ctraderPermissionScope = null;
+  const ctraderHosts = {demo:'demo.ctraderapi.com',live:'live.ctraderapi.com'};
+  const ctraderPayload = {appAuthReq:2100,appAuthRes:2101,accountAuthReq:2102,accountAuthRes:2103,accountsReq:2149,accountsRes:2150,errorRes:50,oaErrorRes:2142,heartbeat:51,symbolsReq:2114,symbolsRes:2115};
+
+  function ctraderLog(message){
+    const node=$('ctrader-log');
+    const stamp=new Date().toLocaleTimeString('vi-VN',{hour12:false});
+    node.textContent+=`\n[${stamp}] ${message}`;
+    node.scrollTop=node.scrollHeight;
+  }
+  function ctraderStatus(state,message){
+    $('ctrader-status').dataset.state=state;
+    $('ctrader-status-text').textContent=message;
+    $('ctrader-connect').disabled=state==='connecting';
+    $('ctrader-disconnect').disabled=!(ctraderSocket && (ctraderSocket.readyState===WebSocket.OPEN || ctraderSocket.readyState===WebSocket.CONNECTING));
+  }
+  function ctraderSend(payloadType,payload={}){
+    if(!ctraderSocket || ctraderSocket.readyState!==WebSocket.OPEN) throw new Error('WebSocket chưa mở.');
+    ctraderSocket.send(JSON.stringify({clientMsgId:id(),payloadType,payload}));
+  }
+  function ctraderReadForm(){
+    return {
+      clientId:$('ctrader-client-id').value.trim(),
+      clientSecret:$('ctrader-client-secret').value.trim(),
+      accessToken:$('ctrader-access-token').value.trim(),
+      accountId:$('ctrader-account-id').value.trim(),
+      environment:$('ctrader-environment').value,
+      remember:$('ctrader-remember').checked
+    };
+  }
+  function ctraderPersistConfig(config){
+    const clean={clientId:config.clientId,clientSecret:config.clientSecret,accessToken:config.accessToken,accountId:config.accountId,environment:config.environment};
+    try{
+      if(config.remember){localStorage.setItem(CTRADER_REMEMBER_KEY,JSON.stringify(clean));sessionStorage.removeItem(CTRADER_SESSION_KEY)}
+      else{sessionStorage.setItem(CTRADER_SESSION_KEY,JSON.stringify(clean));localStorage.removeItem(CTRADER_REMEMBER_KEY)}
+    }catch(err){ctraderLog('Không lưu được cấu hình trong browser storage: '+err.message)}
+  }
+  function ctraderRestoreConfig(){
+    let saved=null;
+    try{saved=safeParse(localStorage.getItem(CTRADER_REMEMBER_KEY))||safeParse(sessionStorage.getItem(CTRADER_SESSION_KEY))}catch{}
+    if(!saved)return;
+    $('ctrader-client-id').value=saved.clientId||'';
+    $('ctrader-client-secret').value=saved.clientSecret||'';
+    $('ctrader-access-token').value=saved.accessToken||'';
+    $('ctrader-account-id').value=saved.accountId||'';
+    $('ctrader-environment').value=saved.environment||'auto';
+    $('ctrader-remember').checked=!!localStorage.getItem(CTRADER_REMEMBER_KEY);
+    ctraderLog('Đã nạp cấu hình đã lưu trên trình duyệt. Chưa tự động kết nối.');
+  }
+  function ctraderStopHeartbeat(){if(ctraderHeartbeat){clearInterval(ctraderHeartbeat);ctraderHeartbeat=null}}
+  function ctraderClearTimeout(){if(ctraderTimeout){clearTimeout(ctraderTimeout);ctraderTimeout=null}}
+  function ctraderCleanupSocket(){
+    ctraderStopHeartbeat();ctraderClearTimeout();
+    if(ctraderSocket){
+      const old=ctraderSocket;ctraderSocket=null;
+      try{old.onopen=old.onmessage=old.onerror=old.onclose=null;old.close()}catch{}
+    }
+  }
+  function ctraderStartConnection(environment,config,autoSwitch=false){
+    ctraderCleanupSocket();
+    ctraderManualClose=false;ctraderConfig=config;ctraderEnvironment=environment;ctraderPhase='socket';
+    $('ctrader-account').classList.remove('visible');
+    ctraderStatus('connecting',`Đang mở WebSocket ${environment.toUpperCase()}…`);
+    ctraderLog(`Đang kết nối ${ctraderHosts[environment]}:5036 (JSON/WebSocket).`);
+    let ws;
+    try{ws=new WebSocket(`wss://${ctraderHosts[environment]}:5036`)}
+    catch(err){ctraderStatus('error','Không tạo được WebSocket: '+err.message);ctraderLog('Lỗi khởi tạo WebSocket: '+err.message);return}
+    ctraderSocket=ws;
+    ctraderTimeout=setTimeout(()=>{
+      if(ctraderSocket===ws && ws.readyState!==WebSocket.OPEN){ctraderStatus('error','Kết nối quá thời gian chờ. Kiểm tra mạng hoặc môi trường Demo/Live.');ctraderLog('Timeout khi mở WebSocket.');ctraderCleanupSocket()}
+    },15000);
+    ws.onopen=()=>{
+      ctraderClearTimeout();ctraderPhase='app-auth';
+      ctraderStatus('connecting','WebSocket đã mở. Đang xác thực ứng dụng cTrader…');
+      ctraderLog('WebSocket đã mở; gửi ProtoOAApplicationAuthReq.');
+      try{ctraderSend(ctraderPayload.appAuthReq,{clientId:config.clientId,clientSecret:config.clientSecret})}
+      catch(err){ctraderStatus('error',err.message);ctraderLog(err.message);ctraderCleanupSocket()}
+    };
+    ws.onmessage=event=>{
+      let message;
+      try{message=JSON.parse(typeof event.data==='string'?event.data:new TextDecoder().decode(event.data))}
+      catch{ctraderLog('Nhận được frame không phải JSON hợp lệ; bỏ qua.');return}
+      const type=Number(message.payloadType);
+      const payload=message.payload||{};
+      if(type===ctraderPayload.errorRes || type===ctraderPayload.oaErrorRes || type===2132){
+        const errorText=[payload.errorCode,payload.description].filter(Boolean).join(' — ')||'cTrader trả về lỗi không rõ.';
+        ctraderPhase='error';ctraderStatus('error','cTrader từ chối yêu cầu: '+errorText);ctraderLog('API ERROR: '+errorText);ctraderCleanupSocket();return;
+      }
+      if(type===ctraderPayload.appAuthRes){
+        ctraderPhase='accounts';ctraderStatus('connecting','Ứng dụng hợp lệ. Đang kiểm tra danh sách tài khoản…');
+        ctraderLog('App auth thành công; gửi yêu cầu lấy danh sách tài khoản theo Access Token.');
+        try{ctraderSend(ctraderPayload.accountsReq,{accessToken:config.accessToken})}catch(err){ctraderStatus('error',err.message);ctraderCleanupSocket()}
+        return;
+      }
+      if(type===ctraderPayload.accountsRes){
+        let accounts=payload.ctidTraderAccount||payload.ctidTraderAccounts||payload.account||[];
+        if(!Array.isArray(accounts))accounts=[accounts];
+        const requested=config.accountId;
+        let selected=requested?accounts.find(a=>String(a.ctidTraderAccountId??a.accountId??'')===String(requested)):accounts[0];
+        if(!selected && config.environment==='auto' && !ctraderAutoSwitched){
+          ctraderAutoSwitched=true;const other=ctraderEnvironment==='demo'?'live':'demo';
+          ctraderLog(`Không thấy tài khoản phù hợp trên ${ctraderEnvironment.toUpperCase()}; thử endpoint ${other.toUpperCase()} theo chế độ tự nhận.`);
+          ctraderCleanupSocket();ctraderStartConnection(other,config,true);return;
+        }
+        if(!selected){
+          const reason=requested?`Không tìm thấy Account ID ${requested} trong danh sách được cấp quyền.`:'Access Token không trả về tài khoản nào.';
+          ctraderStatus('error',reason);ctraderLog(reason);ctraderCleanupSocket();return;
+        }
+        const accountId=String(selected.ctidTraderAccountId??selected.accountId??'');
+        if(!accountId){ctraderStatus('error','cTrader trả về tài khoản nhưng thiếu ctidTraderAccountId.');ctraderCleanupSocket();return}
+        const accountIsLive=selected.isLive===true || selected.isLive===1 || selected.isLive==='true';
+        const desiredEnvironment=accountIsLive?'live':'demo';
+        if(config.environment==='auto' && desiredEnvironment!==ctraderEnvironment && !ctraderAutoSwitched){
+          ctraderAutoSwitched=true;ctraderLog(`Tài khoản thuộc ${desiredEnvironment.toUpperCase()}; chuyển sang endpoint phù hợp.`);
+          ctraderCleanupSocket();ctraderStartConnection(desiredEnvironment,config,true);return;
+        }
+        if(config.environment!=='auto' && desiredEnvironment!==ctraderEnvironment){
+          const reason=`Tài khoản này thuộc ${desiredEnvironment.toUpperCase()}, nhưng đang kết nối ${ctraderEnvironment.toUpperCase()}.`;
+          ctraderStatus('error',reason);ctraderLog(reason);ctraderCleanupSocket();return;
+        }
+        ctraderSelectedAccount=selected;ctraderPermissionScope=payload.permissionScope;ctraderPhase='account-auth';
+        ctraderStatus('connecting',`Đã tìm thấy tài khoản ${accountId}. Đang xác thực phiên tài khoản…`);
+        ctraderLog(`Tìm thấy tài khoản ${accountId} (${desiredEnvironment.toUpperCase()}); gửi ProtoOAAccountAuthReq.`);
+        try{ctraderSend(ctraderPayload.accountAuthReq,{ctidTraderAccountId:accountId,accessToken:config.accessToken})}catch(err){ctraderStatus('error',err.message);ctraderCleanupSocket()}
+        return;
+      }
+      if(type===ctraderPayload.accountAuthRes){
+        const accountId=String(payload.ctidTraderAccountId??ctraderSelectedAccount?.ctidTraderAccountId??config.accountId??'');
+        ctraderPhase='connected';ctraderClearTimeout();
+        ctraderStatus('connected',`Đã xác thực tài khoản cTrader ${accountId} (${ctraderEnvironment.toUpperCase()}).`);
+        $('ctrader-account-value').textContent=accountId||'—';
+        $('ctrader-account-environment').textContent=`· ${ctraderEnvironment.toUpperCase()} · ${ctraderPermissionScope===0?'VIEW ONLY':ctraderPermissionScope===1?'TRADE SCOPE':'SCOPE UNKNOWN'}`;
+        $('ctrader-account').classList.add('visible');
+        ctraderLog('Xác thực tài khoản thành công. Chưa yêu cầu dữ liệu giá và chưa gửi bất kỳ lệnh nào.');
+        ctraderStopHeartbeat();
+        ctraderHeartbeat=setInterval(()=>{try{ctraderSend(ctraderPayload.heartbeat,{})}catch{}},10000);
+        try{ctraderSend(ctraderPayload.symbolsReq,{ctidTraderAccountId:accountId})}catch{}
+        return;
+      }
+      if(type===ctraderPayload.symbolsRes){
+        const symbols=payload.symbol||[];
+        ctraderLog(`Đã nhận danh sách ${Array.isArray(symbols)?symbols.length:0} symbol khả dụng từ cTrader.`);
+        return;
+      }
+      if(type===51){return}
+      if(type){ctraderLog(`Nhận phản hồi payloadType=${type}.`)}
+    };
+    ws.onerror=()=>{ctraderLog('WebSocket gặp lỗi mạng hoặc handshake.');if(ctraderPhase!=='connected'){ctraderPhase='error';ctraderStatus('error','Không thể kết nối tới cTrader. Kiểm tra mạng, endpoint và quyền truy cập.');}};
+    ws.onclose=event=>{
+      ctraderStopHeartbeat();ctraderClearTimeout();
+      if(ctraderSocket===ws)ctraderSocket=null;
+      if(!ctraderManualClose && ctraderPhase==='connected'){
+        ctraderStatus('error','Kết nối cTrader đã bị đóng.');ctraderLog(`Socket đóng (code ${event.code}).`);
+      }else if(ctraderManualClose){ctraderStatus('idle','Đã ngắt kết nối cTrader.');}
+      else if(ctraderPhase!=='error'){ctraderStatus('error',`Socket đóng trước khi xác thực xong (code ${event.code}).`)}
+      $('ctrader-disconnect').disabled=true;
+    };
+  }
+  function ctraderConnect(event){
+    event?.preventDefault();
+    const config=ctraderReadForm();
+    if(!config.clientId||!config.clientSecret||!config.accessToken){toast('Cần nhập Client ID, Client Secret và Access Token.');return}
+    if(config.accountId && !/^\d+$/.test(config.accountId)){toast('Account ID chỉ được chứa chữ số.');return}
+    ctraderPersistConfig(config);ctraderAutoSwitched=false;ctraderSelectedAccount=null;
+    const firstEnvironment=config.environment==='auto'?'demo':config.environment;
+    ctraderLog('Bắt đầu quy trình xác thực cTrader Open API.');
+    ctraderStartConnection(firstEnvironment,config);
+  }
+  function ctraderDisconnect(){
+    ctraderManualClose=true;ctraderPhase='idle';ctraderCleanupSocket();ctraderStatus('idle','Đã ngắt kết nối cTrader.');$('ctrader-account').classList.remove('visible');ctraderLog('Đã chủ động ngắt WebSocket.');
+  }
+  function ctraderClearKeys(){
+    ctraderDisconnect();
+    try{localStorage.removeItem(CTRADER_REMEMBER_KEY);sessionStorage.removeItem(CTRADER_SESSION_KEY)}catch{}
+    ['ctrader-client-id','ctrader-client-secret','ctrader-access-token','ctrader-account-id'].forEach(id=>$(id).value='');
+    $('ctrader-environment').value='auto';$('ctrader-remember').checked=false;$('ctrader-log').textContent='[NORTHSTAR] Đã xoá cấu hình đã lưu.';
+    ctraderStatus('idle','Đã xoá key và cấu hình kết nối.');toast('Đã xoá cấu hình cTrader khỏi trình duyệt.');
+  }
+  function setAppView(view){
+    const connection=view==='connection';
+    document.querySelector('.app').classList.toggle('connection-mode',connection);
+    $('connection-view').hidden=!connection;
+    $('nav-chart').classList.toggle('active',!connection);$('nav-connection').classList.toggle('active',connection);
+    $('mobile-chart').classList.toggle('active',!connection);$('mobile-watchlist').classList.toggle('active',false);$('mobile-paper').classList.toggle('active',false);$('mobile-connection').classList.toggle('active',connection);
+  }
+  function mobileGoChart(mode){
+    setAppView('chart');
+    if(mode==='watchlist'){document.querySelector('.sidebar')?.scrollIntoView({behavior:'smooth',block:'start'});$('mobile-watchlist').classList.add('active');$('mobile-chart').classList.remove('active')}
+    if(mode==='paper'){activeTab='account';renderDock();$('mobile-paper').classList.add('active');$('mobile-chart').classList.remove('active')}
+  }
+
+  $('symbol-form').addEventListener('submit',e=>{e.preventDefault();selectSymbol($('symbol-input').value)});
+  $('add-symbol').addEventListener('click',addSymbol);
+  $('workspace-picker').addEventListener('change',e=>switchLayout(e.target.value));
+  $('new-layout').addEventListener('click',createLayout);$('rename-layout').addEventListener('click',renameLayout);$('delete-layout').addEventListener('click',deleteLayout);
+  $('save-layout').addEventListener('click',()=>{syncLayout();toast('Workspace đã được lưu trên trình duyệt này.')});
+  $('chart-style').addEventListener('change',e=>{state.style=e.target.value;syncLayout();loadChart()});
+  $('reload-chart').addEventListener('click',()=>{loadChart();toast('Đang tải lại chart…')});
+  $('buy-side').addEventListener('click',()=>{orderSide='buy';renderTicket()});$('sell-side').addEventListener('click',()=>{orderSide='sell';renderTicket()});
+  $('order-type').addEventListener('change',()=>{if($('order-type').value!=='market')$('trigger-price').value=String(markPrice());renderTicket()});
+  $('quantity').addEventListener('input',()=>{renderTicket()});$('update-price').addEventListener('click',updateMarkPrice);
+  $('mark-price').addEventListener('keydown',e=>{if(e.key==='Enter')updateMarkPrice()});$('trigger-price').addEventListener('keydown',e=>{if(e.key==='Enter')placeOrder()});
+  $('submit-order').addEventListener('click',placeOrder);
+  document.querySelectorAll('.dock-tab').forEach(b=>b.addEventListener('click',()=>{activeTab=b.dataset.tab;renderDock()}));
+  $('dialog-close').addEventListener('click',()=>$('info-dialog').close());$('dialog-ok').addEventListener('click',()=>$('info-dialog').close());
+  $('nav-chart').addEventListener('click',()=>setAppView('chart'));$('nav-connection').addEventListener('click',()=>setAppView('connection'));
+  $('mobile-chart').addEventListener('click',()=>mobileGoChart('chart'));$('mobile-watchlist').addEventListener('click',()=>mobileGoChart('watchlist'));$('mobile-paper').addEventListener('click',()=>mobileGoChart('paper'));$('mobile-connection').addEventListener('click',()=>setAppView('connection'));
+  $('ctrader-form').addEventListener('submit',ctraderConnect);$('ctrader-disconnect').addEventListener('click',ctraderDisconnect);$('ctrader-clear').addEventListener('click',ctraderClearKeys);
+  document.querySelectorAll('[data-reveal]').forEach(button=>button.addEventListener('click',()=>{const field=$(button.dataset.reveal);const reveal=field.type==='password';field.type=reveal?'text':'password';button.textContent=reveal?'Ẩn':'Hiện'}));
+
+  function updateClock(){$('clock').textContent=new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date())+' ICT'}
+
+  // Initial normalization and UI paint.
+  if(state.paper.markPrices[state.currentSymbol]==null)state.paper.markPrices[state.currentSymbol]=seedFor(state.currentSymbol);
+  renderLayoutPicker();renderTimeframes();renderStudies();renderWatchlist();updateInstrument();$('chart-style').value=state.style;renderTicket();renderDock();updateClock();setInterval(updateClock,1000);persist();ctraderRestoreConfig();setAppView('chart');loadChart();
+  window.addEventListener('storage',e=>{if(e.key===STORAGE_KEY)toast('Dữ liệu local vừa được thay đổi ở tab khác. Reload để đồng bộ.')});
+})();
+</script>
+</body>
+</html>
