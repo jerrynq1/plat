@@ -2,464 +2,154 @@
 <html lang="vi">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#090d13" />
-  <title>Northstar — Personal Trading Desk</title>
-  <style>
-    :root{color-scheme:dark;--bg:#080c12;--panel:#0e141d;--panel2:#111a25;--panel3:#0a1018;--line:#202c3a;--line2:rgba(137,158,184,.13);--text:#e8eef6;--muted:#8291a5;--dim:#627188;--blue:#56a8ff;--blue-soft:rgba(86,168,255,.13);--green:#27c58b;--green-soft:rgba(39,197,139,.11);--red:#f16b78;--red-soft:rgba(241,107,120,.11);--amber:#e8b45b;--radius:9px}
-    *{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{overflow:hidden}button,input,select{font:inherit}button{color:inherit}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-    .app{height:100dvh;min-height:600px;display:grid;grid-template-rows:58px 43px minmax(0,1fr) 25px;background:radial-gradient(ellipse at 52% 0%,rgba(30,60,91,.13),transparent 45%),var(--bg)}
-    .topbar{display:flex;align-items:center;gap:15px;padding:0 15px;border-bottom:1px solid var(--line);background:#0b1119;min-width:0}.brand{display:flex;align-items:center;gap:9px;min-width:185px}.brand-mark{width:29px;height:29px;display:grid;place-items:center;border:1px solid rgba(86,168,255,.45);border-radius:8px;background:var(--blue-soft);color:#9dccff;font-size:15px;font-weight:850}.brand-name{font-size:12px;font-weight:850;letter-spacing:.17em}.brand-sub{font-size:8px;letter-spacing:.14em;color:var(--muted);margin-top:2px}.divider-v{height:25px;width:1px;background:var(--line)}
-    .btn{height:32px;padding:0 11px;border:1px solid var(--line);border-radius:7px;background:#121b26;color:#c4cfdd;cursor:pointer;font-size:10px;font-weight:700;white-space:nowrap}.btn:hover{border-color:#40556d;background:#172331}.btn.primary{border-color:rgba(86,168,255,.42);background:var(--blue-soft);color:#a8d3ff}.btn.ghost{background:transparent}.btn.small{height:27px;padding:0 8px;font-size:9px}.btn.danger{color:#ff9ca5;border-color:rgba(241,107,120,.25);background:var(--red-soft)}.top-spacer{flex:1}.work-label{font-size:8px;color:var(--muted);letter-spacing:.11em}.paper-badge{padding:6px 8px;border:1px solid rgba(232,180,91,.27);border-radius:6px;color:#eac27c;background:rgba(232,180,91,.08);font-size:8px;font-weight:800;letter-spacing:.1em;white-space:nowrap}
-    .toolbar{display:flex;align-items:center;gap:7px;padding:0 14px;border-bottom:1px solid var(--line);background:#0c131c;min-width:0;overflow-x:auto;scrollbar-width:none}.toolbar::-webkit-scrollbar{display:none}.toolbar-label{color:var(--dim);font-size:8px;font-weight:800;letter-spacing:.12em;margin-right:2px;white-space:nowrap}.tool-sep{height:19px;width:1px;background:var(--line);margin:0 4px}.time-btn,.study-btn{height:26px;min-width:29px;padding:0 8px;border:1px solid transparent;border-radius:5px;background:transparent;color:#8493a6;font-size:9px;font-weight:700;cursor:pointer;white-space:nowrap}.time-btn:hover,.study-btn:hover{background:#162333;color:#cbd7e5}.time-btn.active{border-color:rgba(86,168,255,.25);background:var(--blue-soft);color:#9bcaff}.study-btn.active{border-color:rgba(86,168,255,.2);background:rgba(86,168,255,.09);color:#a9d2ff}.toolbar select{height:27px;padding:0 7px;border:1px solid var(--line);border-radius:5px;background:#101923;color:#aebccd;font-size:9px}
-    .workspace{min-height:0;display:grid;grid-template-columns:190px minmax(350px,1fr) 292px;grid-template-rows:minmax(280px,1fr) 205px}.sidebar{grid-row:1/3;min-height:0;overflow:auto;border-right:1px solid var(--line);background:#0a1017;padding:14px 10px}.section-head{display:flex;align-items:center;justify-content:space-between;padding:0 6px;color:#a2b0c1;font-size:9px;font-weight:850;letter-spacing:.14em}.count{padding:2px 6px;border:1px solid var(--line);border-radius:5px;color:var(--muted);font-size:8px}.watchlist{display:grid;gap:3px;margin-top:11px}.watch-item{width:100%;display:flex;align-items:center;gap:8px;padding:8px 7px;border:1px solid transparent;border-radius:7px;background:transparent;text-align:left;cursor:pointer}.watch-item:hover{background:rgba(255,255,255,.035)}.watch-item.active{border-color:rgba(86,168,255,.22);background:var(--blue-soft)}.watch-icon{width:31px;height:29px;display:grid;place-items:center;border:1px solid var(--line);border-radius:6px;background:#111a25;color:#bbc9d9;font-size:8px;font-weight:850}.watch-item.active .watch-icon{border-color:rgba(86,168,255,.3);background:rgba(86,168,255,.1);color:#a7d2ff}.watch-meta{display:block;min-width:0}.watch-symbol{display:block;font-size:10px;font-weight:850;letter-spacing:.04em}.watch-name{display:block;overflow:hidden;max-width:115px;margin-top:3px;color:var(--muted);font-size:8px;text-overflow:ellipsis;white-space:nowrap}.watch-remove{margin-left:auto;color:#617189;background:transparent;border:0;font-size:12px;cursor:pointer;opacity:0}.watch-item:hover .watch-remove{opacity:1}.sidebar-actions{display:flex;gap:6px;margin:10px 4px}.sidebar-note{margin:16px 6px 0;padding-top:12px;border-top:1px solid var(--line2);color:#65748a;font-size:9px;line-height:1.55}
-    .center{min-width:0;min-height:0;display:flex;flex-direction:column;padding:10px 10px 8px;gap:8px}.chart-title-row{display:flex;align-items:center;gap:9px;min-height:34px}.instrument-badge{width:31px;height:31px;display:grid;place-items:center;border:1px solid var(--line);border-radius:7px;background:#121b27;color:#c2d1e2;font-size:8px;font-weight:850}.instrument-title{font-size:12px;font-weight:800;letter-spacing:.015em}.instrument-sub{margin-top:3px;color:var(--muted);font-size:9px}.chart-pills{display:flex;align-items:center;gap:6px;margin-left:auto}.pill{padding:5px 7px;border:1px solid var(--line);border-radius:5px;background:rgba(255,255,255,.018);color:#93a3b7;font-size:8px;letter-spacing:.07em;white-space:nowrap}.pill.blue{border-color:rgba(86,168,255,.22);background:var(--blue-soft);color:#a3d0ff}.chart-frame{position:relative;min-height:0;flex:1;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:#0b1119}.chart-loading{position:absolute;inset:0;z-index:0;display:grid;place-items:center;pointer-events:none;color:#75869c;font-size:10px;letter-spacing:.08em}.tradingview-widget-container,.tradingview-widget-container__widget,#chart-mount{width:100%;height:100%}.tradingview-widget-container__widget{height:calc(100% - 20px)}.tradingview-widget-copyright{height:20px;display:flex;align-items:center;justify-content:flex-end;padding:0 9px;border-top:1px solid rgba(130,150,175,.08);color:#718095;font-size:8px}.tradingview-widget-copyright a{color:#8aa2bd;text-decoration:none}
-    .ticket{min-width:0;min-height:0;overflow:auto;border-left:1px solid var(--line);background:#0b1119;padding:13px 12px}.panel-title{display:flex;align-items:center;justify-content:space-between;color:#a9b6c7;font-size:9px;font-weight:850;letter-spacing:.13em}.panel-subtle{color:var(--muted);font-size:8px;font-weight:500;letter-spacing:0}.account-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:11px 0 14px}.metric{padding:8px;border:1px solid var(--line);border-radius:7px;background:rgba(255,255,255,.018)}.metric-label{color:var(--muted);font-size:8px}.metric-value{margin-top:5px;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}.metric-value.positive{color:var(--green)}.metric-value.negative{color:var(--red)}.ticket-divider{height:1px;background:var(--line);margin:12px 0}.field-label{display:flex;justify-content:space-between;gap:6px;margin:10px 0 5px;color:#9aa9bc;font-size:8px;font-weight:750;letter-spacing:.07em}.field-note{color:var(--dim);font-size:8px;font-weight:500;letter-spacing:0}.field,.field-select{width:100%;height:33px;padding:0 9px;border:1px solid var(--line);border-radius:6px;outline:0;background:#080e15;color:#e0e8f2;font-size:11px;font-weight:650;font-variant-numeric:tabular-nums}.field:focus,.field-select:focus{border-color:rgba(86,168,255,.55)}.side-switch{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:11px 0 7px}.side-btn{height:34px;border:1px solid var(--line);border-radius:6px;background:#111923;color:#9eacbd;font-size:10px;font-weight:850;cursor:pointer}.side-btn.buy.active{border-color:rgba(39,197,139,.42);background:var(--green-soft);color:#5bdfa9}.side-btn.sell.active{border-color:rgba(241,107,120,.4);background:var(--red-soft);color:#ff98a3}.price-box{display:grid;grid-template-columns:minmax(0,1fr) 74px;gap:6px}.price-box .field{min-width:0}.order-summary{margin:11px 0;padding:9px;border:1px solid var(--line);border-radius:6px;background:rgba(255,255,255,.018);color:#8393a8;font-size:8px;line-height:1.5}.order-summary strong{color:#d2dce8;font-size:9px}.submit-order{width:100%;height:38px;border:1px solid rgba(39,197,139,.4);border-radius:7px;background:linear-gradient(180deg,rgba(39,197,139,.22),rgba(39,197,139,.12));color:#72e4b6;font-size:10px;font-weight:900;letter-spacing:.08em;cursor:pointer}.submit-order.sell{border-color:rgba(241,107,120,.4);background:linear-gradient(180deg,rgba(241,107,120,.2),rgba(241,107,120,.1));color:#ff9da6}.paper-disclaimer{margin-top:10px;color:#68788d;font-size:8px;line-height:1.5}
-    .dock{grid-column:2/4;min-height:0;border-top:1px solid var(--line);background:#0b1119;display:flex;flex-direction:column}.dock-tabs{height:36px;display:flex;align-items:center;gap:3px;padding:0 10px;border-bottom:1px solid var(--line);flex-shrink:0}.dock-tab{height:28px;padding:0 10px;border:1px solid transparent;border-radius:5px;background:transparent;color:#8190a4;font-size:9px;font-weight:750;cursor:pointer}.dock-tab.active{border-color:rgba(86,168,255,.2);background:var(--blue-soft);color:#a4cefa}.tab-count{margin-left:5px;padding:1px 4px;border-radius:4px;background:#1a2634;color:#92a3b8;font-size:8px}.dock-content{min-height:0;flex:1;overflow:auto}.dock-table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:9px}.dock-table th{position:sticky;top:0;padding:8px 10px;background:#0d151f;color:#74859b;text-align:right;font-size:8px;font-weight:800;letter-spacing:.08em}.dock-table th:first-child,.dock-table td:first-child{text-align:left;padding-left:14px}.dock-table td{padding:7px 10px;border-top:1px solid rgba(137,158,184,.08);color:#bbc7d5;text-align:right;font-variant-numeric:tabular-nums}.empty-state{height:100%;min-height:90px;display:grid;place-items:center;color:#687990;font-size:9px}.text-green{color:var(--green)!important}.text-red{color:var(--red)!important}.row-action{height:23px;padding:0 7px;border:1px solid var(--line);border-radius:4px;background:#131d29;color:#b2c0d0;font-size:8px;cursor:pointer}.row-action.close{border-color:rgba(241,107,120,.22);color:#ff9ca5;background:var(--red-soft)}.account-view{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px}.account-card{padding:10px;border:1px solid var(--line);border-radius:7px;background:rgba(255,255,255,.018)}.account-card .label{color:var(--muted);font-size:8px}.account-card .value{margin-top:6px;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}.account-actions{display:flex;align-items:center;gap:8px;padding:0 12px 10px;color:var(--muted);font-size:8px}
-    .statusbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 12px;border-top:1px solid var(--line);background:#0b1118;color:#6c7d92;font-size:8px;letter-spacing:.045em}.status-left,.status-right{display:flex;align-items:center;gap:11px}.status-online{display:flex;align-items:center;gap:5px}.status-online i{width:5px;height:5px;border-radius:50%;background:var(--green)}
-    dialog{width:min(420px,calc(100vw - 28px));padding:0;border:1px solid #2b3a4c;border-radius:12px;background:#0e1621;color:var(--text);box-shadow:0 24px 80px rgba(0,0,0,.55)}dialog::backdrop{background:rgba(1,5,10,.72);backdrop-filter:blur(3px)}.dialog-head{display:flex;align-items:center;justify-content:space-between;padding:15px 16px;border-bottom:1px solid var(--line);font-size:11px;font-weight:850;letter-spacing:.08em}.dialog-body{padding:15px 16px;color:#9aa9bc;font-size:10px;line-height:1.6}.dialog-actions{display:flex;justify-content:flex-end;gap:7px;padding:0 16px 15px}.toast{position:fixed;right:17px;bottom:39px;z-index:20;max-width:min(360px,calc(100vw - 34px));padding:10px 13px;border:1px solid #34485f;border-radius:7px;background:#121e2b;color:#d6e2f0;box-shadow:0 8px 30px rgba(0,0,0,.35);font-size:9px;opacity:0;transform:translateY(8px);pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:translateY(0)}
-    @media(max-width:1050px){.workspace{grid-template-columns:160px minmax(300px,1fr) 270px}.brand{min-width:155px}.brand-sub{display:none}.work-label,.save-state{display:none}}
-    @media(max-width:800px){body{overflow:auto}.app{height:auto;min-height:100dvh;display:flex;flex-direction:column}.topbar{height:55px;flex-shrink:0;padding:0 9px;gap:8px}.brand{min-width:32px}.brand-name,.brand-sub,.divider-v,.top-spacer,.paper-badge,.work-label,.save-state{display:none}.symbol-form{width:auto;min-width:0;flex:1}.workspace-picker{max-width:100px;min-width:85px}.toolbar{height:42px;flex-shrink:0;padding:0 8px}.workspace{display:flex;flex-direction:column;min-height:0;overflow:visible}.sidebar{display:block;order:0;border-right:0;border-bottom:1px solid var(--line);padding:8px 9px;overflow:visible}.sidebar .section-head,.sidebar-note,.sidebar-actions{display:none}.watchlist{display:flex;overflow-x:auto;gap:5px;margin:0;scrollbar-width:none}.watch-item{flex:0 0 auto;width:auto;padding:5px 7px;border-color:var(--line);gap:6px}.watch-icon{width:26px;height:25px}.watch-name,.watch-remove{display:none}.center{order:1;height:58vh;min-height:370px;padding:8px}.chart-pills .pill:first-child{display:none}.ticket{order:2;border-left:0;border-top:1px solid var(--line);overflow:visible;padding:13px}.ticket-inner{max-width:600px;margin:auto}.dock{order:3;min-height:205px;border-top:1px solid var(--line)}.dock-content{min-height:155px}.statusbar{height:25px;flex-shrink:0}.status-right{display:none}.account-view{grid-template-columns:1fr 1fr}.account-card .value{font-size:13px}}
-    @media(max-width:430px){.topbar{gap:6px}.brand-mark{width:25px;height:25px}.workspace-picker{max-width:83px;min-width:76px;font-size:9px}.btn{padding:0 8px}.symbol-wrap{padding:0 7px}.symbol-input{font-size:10px}.chart-title-row{gap:7px}.instrument-title{font-size:10px}.instrument-sub{font-size:8px}.chart-meta .pill{font-size:7px;padding:4px}.dock-tab{padding:0 7px;font-size:8px}.account-grid{gap:5px}}
-
-    .view-switch{display:flex;align-items:center;gap:5px;margin-left:2px}.view-switch button{height:30px;padding:0 10px;border:1px solid transparent;border-radius:7px;background:transparent;color:#8493a6;font-size:10px;font-weight:750;cursor:pointer}.view-switch button:hover{background:#142131;color:#dbe7f4}.view-switch button.active{border-color:rgba(86,168,255,.28);background:var(--blue-soft);color:#a9d3ff}
-    .mobile-nav{display:none}
-    .order-map{margin:12px 0;padding:10px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.018)}
-    .order-map-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;color:#9aabc0;font-size:8px;font-weight:850;letter-spacing:.1em}
-    .order-map-head span{color:var(--dim);font-weight:500;letter-spacing:0}
-    .map-stage{position:relative;height:212px;margin:0 4px 2px;border-left:1px solid #283749;border-right:1px solid #283749;background:repeating-linear-gradient(to bottom,transparent 0,transparent 51px,rgba(137,158,184,.08) 52px,transparent 53px)}
-    .map-current,.map-line{position:absolute;left:0;right:0;height:1px;pointer-events:none}
-    .map-current{border-top:1px dashed #e7c16d}
-    .map-current span{position:absolute;right:0;top:-17px;padding:2px 5px;border-radius:4px;background:rgba(232,180,91,.15);color:#f0ce8a;font-size:8px;font-weight:800}
-    .map-line{border-top:1px solid}
-    .map-line.entry{border-color:#66b5ff}.map-line.sl{border-color:#f16b78}.map-line.tp{border-color:#27c58b}
-    .map-handle{position:absolute;left:-3px;top:-13px;min-width:56px;height:25px;padding:0 7px;border:1px solid currentColor;border-radius:5px;background:#0d1723;color:#b9d9fa;font-size:8px;font-weight:850;cursor:ns-resize;touch-action:none;pointer-events:auto;box-shadow:0 2px 8px rgba(0,0,0,.35)}
-    .map-line.entry .map-handle{color:#8cc8ff}.map-line.sl .map-handle{color:#ff9ca5}.map-line.tp .map-handle{color:#6be0b0}
-    .map-price{position:absolute;right:0;top:-16px;color:#9caec2;font-size:8px;font-variant-numeric:tabular-nums}
-    .map-foot{display:flex;justify-content:space-between;gap:8px;margin-top:8px;color:#71839a;font-size:8px;line-height:1.4}
-    .management-actions{display:flex;gap:6px;margin-top:8px}.management-actions .btn{flex:1}
-    @media(max-width:800px){body{overflow:auto}.app{height:auto;min-height:100dvh;display:flex;flex-direction:column;padding-bottom:76px}.topbar{height:55px;flex-shrink:0;padding:0 9px;gap:8px}.brand{min-width:32px}.brand-name,.brand-sub,.divider-v,.top-spacer,.paper-badge,.work-label,.save-state{display:none}.symbol-static{margin-left:auto;font-size:10px}.toolbar{height:42px;flex-shrink:0;padding:0 8px}.workspace{display:flex;flex-direction:column;min-height:0;overflow:visible}.sidebar{display:block;order:0;border-right:0;border-bottom:1px solid var(--line);padding:8px 9px;overflow:visible}.sidebar .section-head,.sidebar-note,.sidebar-actions{display:none}.watchlist{display:flex;overflow-x:auto;gap:5px;margin:0;scrollbar-width:none}.watch-item{flex:0 0 auto;width:auto;padding:5px 7px;border-color:var(--line);gap:6px}.watch-icon{width:26px;height:25px}.watch-name,.watch-remove{display:none}.center{order:1;height:58vh;min-height:370px;padding:8px}.chart-pills .pill:first-child{display:none}.ticket{order:2;border-left:0;border-top:1px solid var(--line);overflow:visible;padding:13px}.ticket-inner{max-width:600px;margin:auto}.dock{order:3;min-height:205px;border-top:1px solid var(--line)}.dock-content{min-height:155px}.statusbar{height:25px;flex-shrink:0}.status-right{display:none}.account-view{grid-template-columns:1fr 1fr}.account-card .value{font-size:13px}.mobile-nav{position:fixed;z-index:30;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-around;gap:4px;padding:8px 8px calc(10px + env(safe-area-inset-bottom));border-top:1px solid rgba(122,145,173,.17);background:rgba(5,11,18,.97);backdrop-filter:blur(18px)}.mobile-nav button{min-width:0;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:48px;border:0;border-radius:10px;background:transparent;color:#72849b;font-size:10px;font-weight:650;cursor:pointer}.mobile-nav button .nav-icon{font-size:20px;line-height:1}.mobile-nav button.active{color:#aee8ec}.mobile-nav button.active .nav-icon{color:#65cbd5}.statusbar{margin-bottom:0}}
-    @media(max-width:420px){.brand-mark{width:25px;height:25px}.btn{padding:0 8px}.chart-title-row{gap:7px}.instrument-title{font-size:10px}.instrument-sub{font-size:8px}.chart-meta .pill{font-size:7px;padding:4px}.dock-tab{padding:0 7px;font-size:8px}.account-grid{gap:5px}.order-map{padding:8px}.map-stage{height:198px}}
-
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1116" />
+  <title>NORTHSTAR — Paper Terminal</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-<div class="app">
-  <header class="topbar">
-    <div class="brand"><div class="brand-mark">N</div><div><div class="brand-name">NORTHSTAR</div><div class="brand-sub">PERSONAL TRADING DESK</div></div></div>
-    <div class="top-spacer"></div>
-    <span class="symbol-static">EXNESS USTEC · PAPER</span>
-    <span class="paper-badge">PAPER MODE</span>
-  </header>
-
-  <nav class="toolbar" aria-label="Chart controls">
-    <span class="toolbar-label">TIME</span>
-    <div id="timeframes" style="display:flex;align-items:center;gap:2px"></div>
-    <span class="tool-sep"></span><span class="toolbar-label">STYLE</span>
-    <select id="chart-style" aria-label="Kiểu biểu đồ"><option value="1">Candles</option><option value="0">Bars</option><option value="2">Line</option><option value="3">Area</option></select>
-    <span class="tool-sep"></span><span class="toolbar-label">INDICATORS</span>
-    <div id="studies" style="display:flex;align-items:center;gap:2px"></div>
-    <span class="tool-sep"></span><span class="toolbar-label">CHART</span>
-    <button class="btn small ghost" id="reload-chart">↻ Refresh</button>
-  </nav>
-
-  <main class="workspace">
-    <aside class="sidebar">
-      <div class="section-head"><span>INSTRUMENT</span><span class="count">01</span></div>
-      <div class="watchlist" id="watchlist"></div>
-      <div class="sidebar-note">Single-instrument test · Exness USTEC</div>
-    </aside>
-
-    <section class="center">
-      <div class="chart-title-row">
-        <div class="instrument-badge" id="instrument-badge">USTEC</div>
-        <div><div class="instrument-title" id="instrument-title">US Tech 100 Index Cash · FP Markets</div><div class="instrument-sub" id="instrument-subtitle">FPMARKETS:US100 · TradingView CFD feed</div></div>
-        <div class="chart-pills"><span class="pill">TRADINGVIEW CHART</span><span class="pill blue" id="current-interval">5 MIN</span></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-block">
+        <div class="brand-mark">✦</div>
+        <div class="brand-copy"><strong>NORTHSTAR</strong><span>PAPER TERMINAL</span></div>
       </div>
-      <div class="chart-frame"><div class="chart-loading" id="chart-loading">LOADING TRADINGVIEW CHART…</div><div id="chart-mount"></div></div>
-    </section>
+      <div class="top-center">
+        <span class="sim-pill"><i></i> SIMULATION</span>
+        <div class="account-chip"><span>Demo equity</span><strong id="equityValue">100,000.00 USD</strong></div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-button" id="resetDemo" title="Reset mô phỏng" aria-label="Reset mô phỏng">↺</button>
+        <button class="avatar-button" title="Paper account">P</button>
+      </div>
+    </header>
 
-    <aside class="ticket">
-      <div class="ticket-inner">
-        <div class="panel-title"><span>ORDER TICKET</span><span class="panel-subtle">PAPER EXECUTION</span></div>
-        <div class="account-grid">
-          <div class="metric"><div class="metric-label">ACCOUNT BALANCE</div><div class="metric-value" id="balance-metric">$50,000.00</div></div>
-          <div class="metric"><div class="metric-label">EQUITY</div><div class="metric-value" id="equity-metric">$50,000.00</div></div>
-          <div class="metric"><div class="metric-label">OPEN P&amp;L</div><div class="metric-value" id="open-pnl-metric">$0.00</div></div>
-          <div class="metric"><div class="metric-label">REALIZED P&amp;L</div><div class="metric-value" id="realized-metric">$0.00</div></div>
+    <div class="main-layout">
+      <aside class="tool-rail" aria-label="Drawing toolbox">
+        <div class="rail-section">
+          <button class="tool-button active" data-tool="cursor" title="Con trỏ (Esc)"><span>↖</span></button>
+          <button class="tool-button" data-tool="crosshair" title="Crosshair"><span>⌖</span></button>
+          <div class="rail-divider"></div>
+          <button class="tool-button" data-tool="trend" title="Trend line — chọn 2 điểm"><span>╱</span></button>
+          <button class="tool-button" data-tool="horizontal" title="Horizontal line"><span>━</span></button>
+          <button class="tool-button" data-tool="vertical" title="Vertical line"><span>┃</span></button>
+          <button class="tool-button" data-tool="ray" title="Ray — chọn 2 điểm"><span>↗</span></button>
+          <button class="tool-button" data-tool="measure" title="Measure — chọn 2 điểm"><span>↔</span></button>
+          <div class="rail-divider"></div>
+          <button class="tool-button" data-tool="text" title="Text note — click để đặt ghi chú"><span>T</span></button>
+          <button class="tool-button" data-tool="erase" title="Xóa drawing — click vào drawing"><span>⌫</span></button>
         </div>
-        <div class="panel-title"><span id="ticket-mode-title">PLACE ORDER</span><span class="panel-subtle" id="ticket-symbol">USTEC · EXNESS LOT</span></div>
-        <div class="side-switch"><button class="side-btn buy active" id="buy-side">BUY / LONG</button><button class="side-btn sell" id="sell-side">SELL / SHORT</button></div>
-        <div class="field-label"><label for="order-type">ORDER TYPE</label><span class="field-note">Paper only</span></div>
-        <select class="field-select" id="order-type"><option value="market">Market</option><option value="limit">Limit</option><option value="stop">Stop</option></select>
-        <div class="field-label"><label for="quantity">VOLUME · EXNESS LOTS</label><span class="field-note">1 lot = 0.5 MNQ</span></div>
-        <input class="field" id="quantity" type="number" min="0.05" max="1000" step="0.01" value="2.00" />
-        <div class="field-label"><label for="mark-price">SIMULATED MARK PRICE</label><span class="field-note">Manual reference</span></div>
-        <div class="price-box"><input class="field" id="mark-price" type="number" min="0.1" step="0.1" value="25000" /><button class="btn" id="update-price">Update</button></div>
-        <div id="trigger-field" hidden><div class="field-label"><label for="trigger-price" id="trigger-label">LIMIT PRICE</label><span class="field-note">USD index points</span></div><input class="field" id="trigger-price" type="number" min="0.1" step="0.1" /></div>
-        <div class="field-label"><label for="stop-loss">STOP LOSS</label><span class="field-note">Optional · draggable</span></div>
-        <input class="field" id="stop-loss" type="number" min="0.1" step="0.1" placeholder="Leave blank to skip" />
-        <div class="field-label"><label for="take-profit">TAKE PROFIT</label><span class="field-note">Optional · draggable</span></div>
-        <input class="field" id="take-profit" type="number" min="0.1" step="0.1" placeholder="Leave blank to skip" />
-        <div class="order-map">
-          <div class="order-map-head"><strong>DRAG PRICE LEVELS</strong><span>Range ±1% around mark</span></div>
-          <div class="map-stage" id="map-stage">
-            <div class="map-current" id="map-current"><span>MARK</span></div>
-            <div class="map-line entry" id="map-entry"><button class="map-handle" type="button" data-map-handle="entry">ENTRY</button><span class="map-price" id="map-entry-price">—</span></div>
-            <div class="map-line sl" id="map-sl"><button class="map-handle" type="button" data-map-handle="sl">SL</button><span class="map-price" id="map-sl-price">—</span></div>
-            <div class="map-line tp" id="map-tp"><button class="map-handle" type="button" data-map-handle="tp">TP</button><span class="map-price" id="map-tp-price">—</span></div>
+        <div class="rail-bottom"><span class="rail-live-dot"></span><small>LIVE SIM</small></div>
+      </aside>
+
+      <main class="workspace">
+        <section class="market-toolbar">
+          <div class="instrument-block">
+            <div class="instrument-icon">N</div>
+            <div class="instrument-select-wrap">
+              <select id="symbolSelect" aria-label="Instrument">
+                <option value="USTEC">USTEC · US Tech 100</option>
+                <option value="US500">US500 · US 500</option>
+                <option value="XAUUSD">XAUUSD · Gold</option>
+                <option value="EURUSD">EURUSD · Euro / US Dollar</option>
+              </select>
+              <span class="instrument-sub" id="instrumentSub">Synthetic feed · USD</span>
+            </div>
+            <div class="live-price-block">
+              <strong id="lastPrice">27,300.00</strong>
+              <span id="priceChange" class="positive">+0.00 (+0.00%)</span>
+            </div>
           </div>
-          <div class="map-foot" id="map-foot"><span>Drag ENTRY for Limit/Stop; drag SL/TP to set protection.</span><span id="map-equivalent">2.00 lots = 1.00 MNQ</span></div>
+
+          <div class="toolbar-divider"></div>
+          <div class="timeframe-group" aria-label="Timeframe">
+            <button class="tf-button active" data-tf="1m">1m</button>
+            <button class="tf-button" data-tf="5m">5m</button>
+            <button class="tf-button" data-tf="15m">15m</button>
+            <button class="tf-button" data-tf="1h">1H</button>
+            <button class="tf-button" data-tf="4h">4H</button>
+          </div>
+          <div class="toolbar-divider desktop-only"></div>
+          <div class="toolbar-actions">
+            <div class="menu-wrap">
+              <button class="toolbar-button" id="indicatorsButton">ƒx <span>Indicators</span>⌄</button>
+              <div class="dropdown-menu" id="indicatorsMenu">
+                <label class="menu-check"><input type="checkbox" id="emaToggle" /> <span>EMA 20</span><small>Moving average</small></label>
+              </div>
+            </div>
+            <div class="menu-wrap">
+              <button class="toolbar-button" id="chartTypeButton">▥ <span>Candles</span>⌄</button>
+              <div class="dropdown-menu" id="chartTypeMenu">
+                <button data-chart-type="candles">Candlesticks</button>
+                <button data-chart-type="line">Line</button>
+                <button data-chart-type="bars">Bars</button>
+              </div>
+            </div>
+            <div class="layout-switch" aria-label="Chart layout">
+              <button class="layout-button" data-layout="1" title="One chart">▰</button>
+              <button class="layout-button" data-layout="2" title="Two charts">◫</button>
+              <button class="layout-button active" data-layout="4" title="Four charts">⊞</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="chart-grid four-up" id="chartGrid" aria-label="Charts"></section>
+
+        <section class="statusbar">
+          <div class="status-left"><span class="status-dot"></span><span>Simulated feed connected</span><span class="status-sep">·</span><span id="activeChartLabel">Chart 1 active</span></div>
+          <div class="status-right"><span id="spreadLabel">Spread 0.80</span><span class="status-sep">·</span><span id="clockLabel">--:--:--</span><span class="status-sep">·</span><span id="toolHint">Cursor mode</span></div>
+        </section>
+      </main>
+
+      <aside class="trade-panel">
+        <div class="panel-head">
+          <div><span class="eyebrow">ORDER MANAGEMENT</span><h2>Trade panel</h2></div>
+          <span class="paper-tag">PAPER</span>
         </div>
-        <div class="order-summary" id="order-summary">2.00 Exness lots = 1.00 MNQ equivalent · $2.00 per MNQ point.</div>
-        <button class="submit-order" id="submit-order">BUY / LONG 2.00 LOT USTEC</button>
-        <div class="management-actions"><button class="btn small" id="cancel-ticket-mode" type="button" hidden>Cancel edit</button></div>
-        <div class="paper-disclaimer">PAPER ONLY · Chart uses TradingView FPMARKETS:US100 as the US100 cash-CFD feed proxy for Exness USTEC. Its iframe does not expose live candle prices to this simulator, so mark price is manual. Orders, drag levels, SL/TP triggers and P&amp;L are simulated locally.</div>
-      </div>
-    </aside>
+        <div class="quote-row">
+          <div class="quote-box sell-quote"><span>SELL / BID</span><strong id="bidPrice">27,299.60</strong></div>
+          <div class="quote-box buy-quote"><span>BUY / ASK</span><strong id="askPrice">27,300.40</strong></div>
+        </div>
+        <div class="order-form">
+          <div class="field-row two-col">
+            <label>Order type<select id="orderType"><option value="market">Market</option><option value="limit">Limit</option></select></label>
+            <label>Quantity<input id="quantityInput" type="number" min="0.01" step="0.01" value="1.00" /></label>
+          </div>
+          <label id="limitPriceWrap" class="field-label hidden">Limit price<input id="limitPriceInput" type="number" step="0.01" /></label>
+          <div class="field-row two-col">
+            <label>Stop loss <small>optional</small><input id="slInput" type="number" step="0.01" placeholder="—" /></label>
+            <label>Take profit <small>optional</small><input id="tpInput" type="number" step="0.01" placeholder="—" /></label>
+          </div>
+          <div class="order-hint" id="orderHint">Market execution at simulated bid / ask.</div>
+          <div class="trade-buttons">
+            <button class="sell-button" data-side="sell"><span>SELL</span><strong id="sellButtonPrice">27,299.60</strong></button>
+            <button class="buy-button" data-side="buy"><span>BUY</span><strong id="buyButtonPrice">27,300.40</strong></button>
+          </div>
+          <div class="micro-note">Demo only · No broker connection · No real orders</div>
+        </div>
 
-    <section class="dock">
-      <div class="dock-tabs">
-        <button class="dock-tab active" data-tab="positions">Positions <span class="tab-count" id="positions-count">0</span></button>
-        <button class="dock-tab" data-tab="orders">Orders <span class="tab-count" id="orders-count">0</span></button>
-        <button class="dock-tab" data-tab="history">Executions</button>
-        <button class="dock-tab" data-tab="account">Account</button>
-      </div>
-      <div class="dock-content" id="dock-content"></div>
-    </section>
-  </main>
+        <div class="account-summary">
+          <div><span>Balance</span><strong id="balanceValue">100,000.00</strong></div>
+          <div><span>Floating P/L</span><strong id="floatingValue" class="neutral">0.00</strong></div>
+          <div><span>Used positions</span><strong id="positionCount">0</strong></div>
+        </div>
 
-  <nav class="mobile-nav" aria-label="Paper trading navigation">
-    <button type="button" id="mobile-chart" class="active"><span class="nav-icon">⌁</span><span>Chart</span></button>
-    <button type="button" id="mobile-trade"><span class="nav-icon">＋</span><span>Trade</span></button>
-    <button type="button" id="mobile-positions"><span class="nav-icon">▤</span><span>Positions</span></button>
-    <button type="button" id="mobile-orders"><span class="nav-icon">☷</span><span>Orders</span></button>
-  </nav>
-  <footer class="statusbar"><div class="status-left"><span class="status-online"><i></i> LOCAL ENGINE READY</span><span id="clock">--:--:-- ICT</span><span>DATA: FPMARKETS US100 EMBED</span></div><div class="status-right"><span id="storage-status">SAVED IN THIS BROWSER</span><span>·</span><span>EXNESS USTEC MODEL · FP MARKETS PRICE FEED</span></div></footer>
-</div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<dialog id="info-dialog"><div class="dialog-head"><span id="dialog-title">NORTHSTAR</span><button class="btn small ghost" id="dialog-close">✕</button></div><div class="dialog-body" id="dialog-body"></div><div class="dialog-actions"><button class="btn primary" id="dialog-ok">Got it</button></div></dialog>
+        <div class="management-tabs">
+          <button class="management-tab active" data-tab="positions">Positions <span id="positionsBadge">0</span></button>
+          <button class="management-tab" data-tab="orders">Orders <span id="ordersBadge">0</span></button>
+        </div>
+        <div class="management-list" id="managementList"></div>
+        <div class="panel-footer"><span>Drag SL / TP / pending lines on chart to edit</span><span class="footer-key">↕</span></div>
+      </aside>
+    </div>
 
-<script>
-(() => {
-  'use strict';
-  const STORAGE_KEY = 'northstar-exness-ustec-paper-v1';
-  const EXNESS_TO_MNQ = 0.5;
-  const MNQ_POINT_VALUE = 2;
-  const EXNESS_USD_PER_POINT_PER_LOT = EXNESS_TO_MNQ * MNQ_POINT_VALUE;
-  const markets = [{short:'US100',symbol:'FPMARKETS:US100',name:'US Tech 100 Index Cash · FP Markets',type:'TradingView CFD proxy for Exness USTEC',multiplier:MNQ_POINT_VALUE,seed:25000}];
-  const timeframes = [{v:'1',label:'1m'},{v:'3',label:'3m'},{v:'5',label:'5m'},{v:'15',label:'15m'},{v:'60',label:'1H'},{v:'240',label:'4H'},{v:'D',label:'1D'}];
-  const studyCatalog = [
-    {id:'Volume@tv-basicstudies',label:'VOL'},
-    {id:'MASimple@tv-basicstudies',label:'MA'},
-    {id:'RSI@tv-basicstudies',label:'RSI'},
-    {id:'MACD@tv-basicstudies',label:'MACD'}
-  ];
-  const defaultSymbol = 'FPMARKETS:US100';
-  const $ = id => document.getElementById(id);
-  const safeParse = value => { try { return JSON.parse(value); } catch { return null; } };
-  const id = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2,7)}`;
-  const money = n => `${n < 0 ? '-$' : '$'}${Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}`;
-  const num = (n, digits=2) => Number(n).toLocaleString('en-US',{minimumFractionDigits:digits,maximumFractionDigits:digits});
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const marketFor = symbol => markets.find(m => m.symbol.toUpperCase() === String(symbol).toUpperCase());
-  const symbolShort = symbol => marketFor(symbol)?.short || String(symbol).split(':').pop().replace(/1!$/,'').slice(0,8);
-  const multiplierFor = symbol => marketFor(symbol)?.multiplier || 1;
-  const seedFor = symbol => marketFor(symbol)?.seed || 100;
+    <footer class="app-footer">
+      <span>For simulation and UI testing only. Prices and fills are synthetic.</span>
+      <span>TradingView Lightweight Charts™ · Copyright (с) 2025 · <a href="https://www.tradingview.com/" target="_blank" rel="noreferrer">TradingView, Inc.</a></span>
+    </footer>
+    <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+  </div>
 
-  function freshState(){
-    return {
-      currentSymbol:defaultSymbol,interval:'5',style:'1',studies:['Volume@tv-basicstudies'],watchlist:[defaultSymbol],
-      paper:{startingBalance:50000,balance:50000,realizedPnl:0,positions:[],orders:[],history:[],markPrices:{[defaultSymbol]:25000}}
-    };
-  }
-  function loadState(){
-    const parsed=safeParse(localStorage.getItem(STORAGE_KEY));
-    if(!parsed||typeof parsed!=='object')return freshState();
-    const base=freshState();const loaded={...base,...parsed};
-    loaded.currentSymbol=defaultSymbol;loaded.watchlist=[defaultSymbol];
-    loaded.paper={...base.paper,...(parsed.paper||{})};
-    loaded.paper.positions=Array.isArray(loaded.paper.positions)?loaded.paper.positions:[];
-    loaded.paper.orders=Array.isArray(loaded.paper.orders)?loaded.paper.orders:[];
-    loaded.paper.history=Array.isArray(loaded.paper.history)?loaded.paper.history:[];
-    loaded.paper.markPrices=loaded.paper.markPrices&&typeof loaded.paper.markPrices==='object'?loaded.paper.markPrices:{[defaultSymbol]:25000};
-    if(loaded.paper.markPrices[defaultSymbol]==null)loaded.paper.markPrices[defaultSymbol]=25000;
-    return loaded;
-  }
-  let state = loadState();
-  let orderSide = 'buy';
-  let activeTab = 'positions';
-  let toastTimer;
-  let widgetTimer;
-  let editingOrderId=null;
-  let managedPositionId=null;
-  let dragTarget=null;
-
-  function persist(){
-    try { localStorage.setItem(STORAGE_KEY,JSON.stringify(state)); $('storage-status').textContent='SAVED IN THIS BROWSER'; }
-    catch(err){ $('storage-status').textContent='LOCAL STORAGE UNAVAILABLE'; console.warn('Could not save state',err); }
-  }
-  function toast(message){
-    const node=$('toast');node.textContent=message;node.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>node.classList.remove('show'),2600);
-  }
-  function showDialog(title,body){$('dialog-title').textContent=title;$('dialog-body').textContent=body;$('info-dialog').showModal();}
-
-  function syncLayout(){persist();}
-  function renderTimeframes(){
-    const host=$('timeframes');host.replaceChildren();
-    timeframes.forEach(tf=>{const b=document.createElement('button');b.type='button';b.className='time-btn'+(state.interval===tf.v?' active':'');b.textContent=tf.label;b.addEventListener('click',()=>{state.interval=tf.v;syncLayout();renderTimeframes();$('current-interval').textContent=`${tf.label.toUpperCase()} CHART`;loadChart()});host.appendChild(b)});
-  }
-  function renderStudies(){
-    const host=$('studies');host.replaceChildren();
-    studyCatalog.forEach(study=>{const b=document.createElement('button');b.type='button';b.className='study-btn'+(state.studies.includes(study.id)?' active':'');b.textContent=study.label;b.title=`Toggle ${study.label}`;b.addEventListener('click',()=>{state.studies=state.studies.includes(study.id)?state.studies.filter(x=>x!==study.id):[...state.studies,study.id];syncLayout();renderStudies();loadChart()});host.appendChild(b)});
-  }
-  function renderWatchlist(){
-    const host=$('watchlist');host.replaceChildren();
-    const market=markets[0];const b=document.createElement('div');b.className='watch-item active';
-    const icon=document.createElement('span');icon.className='watch-icon';icon.textContent='US100';
-    const meta=document.createElement('span');meta.className='watch-meta';meta.innerHTML='<span class="watch-symbol">US100</span><span class="watch-name">Exness USTEC · FP Markets feed</span>';
-    b.append(icon,meta);host.appendChild(b);$('watch-count')?.remove();
-  }
-  function updateInstrument(){
-    const market=markets[0];$('instrument-badge').textContent='US100';
-    $('instrument-title').textContent=market.name;
-    $('instrument-subtitle').textContent=`${defaultSymbol} · ${market.type}`;
-    $('ticket-symbol').textContent='USTEC · EXNESS LOT';
-    $('current-interval').textContent=`${(timeframes.find(x=>x.v===state.interval)?.label||state.interval).toUpperCase()} CHART`;
-  }
-  function loadChart(){
-    clearTimeout(widgetTimer);$('chart-loading').style.display='grid';const mount=$('chart-mount');mount.replaceChildren();
-    const container=document.createElement('div');container.className='tradingview-widget-container';
-    const widget=document.createElement('div');widget.className='tradingview-widget-container__widget';
-    const credit=document.createElement('div');credit.className='tradingview-widget-copyright';
-    const link=document.createElement('a');link.href=`https://www.tradingview.com/symbols/${encodeURIComponent(state.currentSymbol).replace(/%3A/g,'-')}/`;link.target='_blank';link.rel='noopener nofollow';link.textContent=`${state.currentSymbol} chart`;
-    const by=document.createElement('span');by.textContent=' by TradingView';credit.append(link,by);
-    const script=document.createElement('script');script.type='text/javascript';script.async=true;script.src='https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
-    script.textContent=JSON.stringify({autosize:true,symbol:defaultSymbol,interval:state.interval,timezone:'Asia/Bangkok',theme:'dark',style:state.style,locale:'en',backgroundColor:'#0b1119',gridColor:'rgba(130,150,175,0.10)',hide_top_toolbar:false,hide_legend:false,hide_side_toolbar:false,allow_symbol_change:false,save_image:true,withdateranges:true,hide_volume:false,details:false,hotlist:false,calendar:false,studies:state.studies,support_host:'https://www.tradingview.com'});
-    widget.appendChild(script);container.append(widget,credit);mount.appendChild(container);
-    widgetTimer=setTimeout(()=>$('chart-loading').style.display='none',2200);
-  }
-
-  function markPrice(symbol=defaultSymbol){return Number(state.paper.markPrices[symbol]??25000);}
-  function setMarkPrice(symbol,price){state.paper.markPrices[symbol]=price;}
-  function getPosition(symbol=defaultSymbol){return state.paper.positions.find(p=>p.symbol===symbol)||null;}
-  function toMnqContracts(lots){return Number(lots)*EXNESS_TO_MNQ;}
-  function toExnessLots(contracts){return Number(contracts)/EXNESS_TO_MNQ;}
-  function openPnl(position){return (markPrice(position.symbol)-position.avgPrice)*position.qty*MNQ_POINT_VALUE;}
-  function totalOpenPnl(){return state.paper.positions.reduce((sum,p)=>sum+openPnl(p),0);}
-  function equity(){return state.paper.balance+totalOpenPnl();}
-  function renderMetrics(){
-    const open=totalOpenPnl();$('balance-metric').textContent=money(state.paper.balance);$('equity-metric').textContent=money(equity());$('open-pnl-metric').textContent=money(open);$('realized-metric').textContent=money(state.paper.realizedPnl);
-    $('open-pnl-metric').className='metric-value '+(open>0?'positive':open<0?'negative':'');$('realized-metric').className='metric-value '+(state.paper.realizedPnl>0?'positive':state.paper.realizedPnl<0?'negative':'');
-  }
-  function roundPrice(value){return Math.round(Number(value)*10)/10;}
-  function renderTicket(){
-    $('mark-price').value=String(markPrice());$('quantity').value=$('quantity').value||'2.00';
-    const type=$('order-type').value;$('trigger-field').hidden=type==='market';$('trigger-label').textContent=type==='limit'?'LIMIT PRICE':'STOP PRICE';
-    if(type!=='market'&&!$('trigger-price').value)$('trigger-price').value=String(markPrice());
-    $('buy-side').classList.toggle('active',orderSide==='buy');$('sell-side').classList.toggle('active',orderSide==='sell');
-    $('ticket-mode-title').textContent=managedPositionId?'MANAGE POSITION':editingOrderId?'MODIFY WORKING ORDER':'PLACE ORDER';
-    $('submit-order').className='submit-order'+(orderSide==='sell'?' sell':'');
-    $('submit-order').textContent=managedPositionId?'UPDATE POSITION SL / TP':editingOrderId?'UPDATE WORKING ORDER':`${orderSide==='buy'?'BUY / LONG':'SELL / SHORT'} ${num(Number($('quantity').value)||0,2)} LOT USTEC`;
-    $('cancel-ticket-mode').hidden=!(managedPositionId||editingOrderId);
-    renderOrderSummary();renderOrderMap();renderMetrics();
-  }
-  function renderOrderSummary(){
-    const lots=Math.max(0,Number($('quantity').value)||0),contracts=toMnqContracts(lots),price=markPrice(),type=$('order-type').value;
-    const entry=type==='market'?price:Number($('trigger-price').value)||price;
-    const typeText=type==='market'?'fills at the current simulated mark':type==='limit'?'waits for price to reach your limit':'waits for price to trigger your stop';
-    $('order-summary').innerHTML=`<strong>${num(lots,2)} Exness lots = ${num(contracts,2)} MNQ equivalent</strong><br>${type.toUpperCase()} ${typeText}. Effective value: <strong>${money(EXNESS_USD_PER_POINT_PER_LOT)} / point / Exness lot</strong>. Estimated exposure: ${money(lots*entry)}.`;
-    $('map-equivalent').textContent=`${num(lots,2)} lots = ${num(contracts,2)} MNQ`;
-  }
-  function mapRange(){return Math.max(markPrice()*0.01,50);}
-  function priceToMapY(price){const mark=markPrice(),range=mapRange();return Math.max(0,Math.min(100,((mark+range-price)/(2*range))*100));}
-  function mapYToPrice(y,height){const mark=markPrice(),range=mapRange();const fraction=Math.max(0,Math.min(1,y/height));return roundPrice(mark+range-(fraction*2*range));}
-  function setMapLine(which,price,active=true){
-    const line=$('map-'+which),label=$('map-'+which+'-price');if(!line||!label)return;
-    line.style.top=priceToMapY(price)+'%';line.style.opacity=active?'1':'.52';label.textContent=active?num(price,1):'—';
-    const handle=line.querySelector('.map-handle');if(handle)handle.textContent=which==='entry'?'ENTRY':which.toUpperCase();
-  }
-  function renderOrderMap(){
-    const mark=markPrice(),range=mapRange(),type=$('order-type').value,pos=managedPositionId?state.paper.positions.find(p=>p.id===managedPositionId):null;
-    $('map-current').style.top='50%';
-    let entry=pos?pos.avgPrice:(type==='market'?mark:(Number($('trigger-price').value)||mark));
-    const slVal=pos?Number(pos.sl||0):Number($('stop-loss').value||0);
-    const tpVal=pos?Number(pos.tp||0):Number($('take-profit').value||0);
-    const slPreview=slVal>0?slVal:(orderSide==='buy'?mark-range*.35:mark+range*.35);
-    const tpPreview=tpVal>0?tpVal:(orderSide==='buy'?mark+range*.35:mark-range*.35);
-    setMapLine('entry',entry,!pos&&type!=='market');
-    setMapLine('sl',slPreview,slVal>0);setMapLine('tp',tpPreview,tpVal>0);
-    $('map-entry').style.display=pos||type!=='market'?'block':'none';
-    }
-  function applyOrderFill(order,price,kind='Filled'){
-    const lots=Number(order.lots??toExnessLots(order.qty||0));const signed=order.side==='buy'?toMnqContracts(lots):-toMnqContracts(lots);
-    let position=getPosition(order.symbol);let realized=0;const oldQty=position?.qty||0;
-    if(!position){position={id:id(),symbol:order.symbol,qty:0,avgPrice:0,sl:0,tp:0,openedAt:new Date().toISOString()};state.paper.positions.push(position)}
-    if(oldQty===0||Math.sign(oldQty)===Math.sign(signed)){
-      const total=Math.abs(oldQty)+Math.abs(signed);position.avgPrice=total?((Math.abs(oldQty)*position.avgPrice+Math.abs(signed)*price)/total):price;position.qty=oldQty+signed;
-      if(order.sl!=null&&Number(order.sl)>0)position.sl=Number(order.sl);
-      if(order.tp!=null&&Number(order.tp)>0)position.tp=Number(order.tp);
-    }else{
-      const closed=Math.min(Math.abs(oldQty),Math.abs(signed));realized=(price-position.avgPrice)*closed*Math.sign(oldQty)*MNQ_POINT_VALUE;
-      const newQty=oldQty+signed;
-      if(newQty===0){position.qty=0;position.avgPrice=0;position.sl=0;position.tp=0}
-      else if(Math.sign(newQty)!==Math.sign(oldQty)){position.qty=newQty;position.avgPrice=price;position.sl=Number(order.sl)||0;position.tp=Number(order.tp)||0}
-      else{position.qty=newQty}
-    }
-    state.paper.positions=state.paper.positions.filter(p=>Math.abs(p.qty)>1e-8);
-    state.paper.balance+=realized;state.paper.realizedPnl+=realized;
-    state.paper.history.unshift({id:id(),symbol:defaultSymbol,side:order.side,lots,qty:toMnqContracts(lots),price,realized,orderType:order.orderType||'market',kind,time:new Date().toISOString()});
-    if(state.paper.history.length>500)state.paper.history.length=500;
-    persist();renderDock();renderMetrics();return realized;
-  }
-  function validateBracket(side,entry,sl,tp){
-    if(sl>0&&((side==='buy'&&sl>=entry)||(side==='sell'&&sl<=entry)))return 'Stop Loss phải nằm dưới Entry cho lệnh Buy và nằm trên Entry cho lệnh Sell.';
-    if(tp>0&&((side==='buy'&&tp<=entry)||(side==='sell'&&tp>=entry)))return 'Take Profit phải nằm trên Entry cho lệnh Buy và nằm dưới Entry cho lệnh Sell.';
-    return '';
-  }
-  function applyTicketAction(){
-    if(managedPositionId){
-      const p=state.paper.positions.find(x=>x.id===managedPositionId);if(!p){cancelTicketMode();return}
-      const sl=Number($('stop-loss').value)||0,tp=Number($('take-profit').value)||0,side=p.qty>0?'buy':'sell';
-      const issue=validateBracket(side,p.avgPrice,sl,tp);if(issue){toast(issue);return}
-      p.sl=sl;p.tp=tp;persist();managedPositionId=null;toast('Đã cập nhật Stop Loss / Take Profit cho vị thế.');renderTicket();renderDock();return;
-    }
-    const lots=Number($('quantity').value),type=$('order-type').value,price=markPrice(),trigger=Number($('trigger-price').value),sl=Number($('stop-loss').value)||0,tp=Number($('take-profit').value)||0;
-    if(!Number.isFinite(lots)||lots<0.05||lots>1000||Math.abs(lots*100-Math.round(lots*100))>1e-7){toast('Volume Exness phải từ 0.05 đến 1000 lot, bước 0.01.');return}
-    const entry=type==='market'?price:trigger;
-    if(type!=='market'&&(!(trigger>0)||!Number.isFinite(trigger))){toast('Nhập mức giá Limit/Stop hợp lệ.');return}
-    const issue=validateBracket(orderSide,entry,sl,tp);if(issue){toast(issue);return}
-    const order={id:editingOrderId||id(),symbol:defaultSymbol,side:orderSide,lots,qty:toMnqContracts(lots),orderType:type,price:entry,sl,tp,status:'Working',time:new Date().toISOString()};
-    if(editingOrderId){
-      const index=state.paper.orders.findIndex(o=>o.id===editingOrderId);if(index<0){editingOrderId=null;toast('Không tìm thấy lệnh cần sửa.');return}
-      state.paper.orders[index]=order;editingOrderId=null;persist();evaluatePendingOrders(defaultSymbol);renderDock();renderTicket();toast('Đã cập nhật lệnh chờ.');return;
-    }
-    if(type==='market'){
-      const realized=applyOrderFill(order,price);toast(`Market ${orderSide.toUpperCase()} filled @ ${num(price,1)} · ${num(lots,2)} lots · P&L ${money(realized)}`);
-      evaluateBrackets(defaultSymbol);
-    }else{
-      state.paper.orders.unshift(order);persist();renderDock();toast(`${type.toUpperCase()} ${num(lots,2)} lot đã được đặt vào hàng chờ.`);evaluatePendingOrders(defaultSymbol);
-    }
-    renderTicket();
-  }
-  function orderTriggered(order,price){
-    if(order.orderType==='limit')return order.side==='buy'?price<=order.price:price>=order.price;
-    if(order.orderType==='stop')return order.side==='buy'?price>=order.price:price<=order.price;
-    return false;
-  }
-  function evaluatePendingOrders(symbol){
-    const price=markPrice(symbol);const triggered=state.paper.orders.filter(o=>o.symbol===symbol&&orderTriggered(o,price));if(!triggered.length)return;
-    const ids=new Set(triggered.map(o=>o.id));state.paper.orders=state.paper.orders.filter(o=>!ids.has(o.id));
-    triggered.forEach(o=>applyOrderFill(o,price,'Triggered'));persist();renderDock();toast(`${triggered.length} pending order(s) triggered @ ${num(price,1)}.`);evaluateBrackets(symbol);
-  }
-  function evaluateBrackets(symbol){
-    const price=markPrice(symbol);const hits=state.paper.positions.map(p=>{
-      const long=p.qty>0;const slHit=Number(p.sl)>0&&(long?price<=p.sl:price>=p.sl);const tpHit=Number(p.tp)>0&&(long?price>=p.tp:price<=p.tp);
-      return slHit?{p,kind:'Stop Loss'}:tpHit?{p,kind:'Take Profit'}:null;
-    }).filter(Boolean);
-    hits.forEach(({p,kind})=>{
-      const lots=Math.abs(p.qty)*2;const order={symbol,side:p.qty>0?'sell':'buy',lots,qty:Math.abs(p.qty),orderType:'market',sl:0,tp:0};
-      const pnl=applyOrderFill(order,price,kind);toast(`${kind} triggered · ${num(lots,2)} lots · ${money(pnl)}`);
-    });
-  }
-  function updateMarkPrice(){
-    const price=Number($('mark-price').value);if(!Number.isFinite(price)||price<=0){toast('Giá mô phỏng phải lớn hơn 0.');return}
-    setMarkPrice(defaultSymbol,roundPrice(price));persist();evaluatePendingOrders(defaultSymbol);evaluateBrackets(defaultSymbol);renderTicket();renderDock();toast(`Đã cập nhật mark price: ${num(price,1)}`);
-  }
-  function cancelOrder(orderId){state.paper.orders=state.paper.orders.filter(o=>o.id!==orderId);if(editingOrderId===orderId)editingOrderId=null;persist();renderDock();renderTicket();toast('Đã hủy lệnh chờ.');}
-  function closePosition(symbol=defaultSymbol){
-    const p=getPosition(symbol);if(!p)return;
-    const order={symbol,side:p.qty>0?'sell':'buy',lots:Math.abs(p.qty)*2,qty:Math.abs(p.qty),orderType:'market',sl:0,tp:0};
-    const realized=applyOrderFill(order,markPrice(symbol),'Closed');toast(`Đã đóng USTEC · Realized ${money(realized)}`);renderTicket();
-  }
-  function resetPaper(){
-    if(!confirm('Reset paper account về $50,000? Vị thế, lệnh chờ và lịch sử sẽ bị xóa.'))return;
-    const prices={...state.paper.markPrices};state.paper={startingBalance:50000,balance:50000,realizedPnl:0,positions:[],orders:[],history:[],markPrices:prices};managedPositionId=null;editingOrderId=null;persist();renderTicket();renderDock();toast('Paper account đã được reset.');
-  }
-  function loadOrderForEdit(orderId){
-    const o=state.paper.orders.find(x=>x.id===orderId);if(!o)return;editingOrderId=o.id;managedPositionId=null;orderSide=o.side;
-    $('order-type').value=o.orderType;$('quantity').value=Number(o.lots).toFixed(2);$('trigger-price').value=String(o.price);$('stop-loss').value=o.sl||'';$('take-profit').value=o.tp||'';
-    renderTicket();document.querySelector('.ticket').scrollIntoView({behavior:'smooth',block:'center'});toast('Đã tải lệnh chờ vào ticket để chỉnh sửa.');
-  }
-  function loadPositionManagement(positionId){
-    const p=state.paper.positions.find(x=>x.id===positionId);if(!p)return;managedPositionId=p.id;editingOrderId=null;orderSide=p.qty>0?'buy':'sell';
-    $('order-type').value='market';$('quantity').value=toExnessLots(Math.abs(p.qty)).toFixed(2);$('stop-loss').value=p.sl||'';$('take-profit').value=p.tp||'';
-    renderTicket();document.querySelector('.ticket').scrollIntoView({behavior:'smooth',block:'center'});toast('Kéo đường SL/TP để chỉnh, sau đó bấm Update Position.');
-  }
-  function cancelTicketMode(){managedPositionId=null;editingOrderId=null;$('stop-loss').value='';$('take-profit').value='';renderTicket();}
-  function handleMapPointerDown(event){
-    const handle=event.target.closest('[data-map-handle]');if(!handle)return;const target=handle.dataset.mapHandle;
-    if(target==='entry'&&($('order-type').value==='market'||managedPositionId))return;
-    dragTarget=target;handle.setPointerCapture?.(event.pointerId);event.preventDefault();
-  }
-  function handleMapPointerMove(event){
-    if(!dragTarget)return;const stage=$('map-stage'),rect=stage.getBoundingClientRect();const price=mapYToPrice(event.clientY-rect.top,rect.height);
-    if(dragTarget==='entry')$('trigger-price').value=String(price);
-    if(dragTarget==='sl')$('stop-loss').value=String(price);
-    if(dragTarget==='tp')$('take-profit').value=String(price);
-    const field=dragTarget==='entry'?'trigger-price':dragTarget==='sl'?'stop-loss':'take-profit';
-    setMapLine(dragTarget,price,true);renderOrderSummary();
-  }
-  function handleMapPointerUp(){dragTarget=null;}
-  function renderDock(){
-    $('positions-count').textContent=state.paper.positions.length;$('orders-count').textContent=state.paper.orders.length;
-    document.querySelectorAll('.dock-tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===activeTab));
-    const host=$('dock-content');
-    if(activeTab==='positions'){
-      if(!state.paper.positions.length){host.innerHTML='<div class="empty-state">No open positions · Your simulated USTEC positions will appear here</div>';return}
-      host.innerHTML=`<table class="dock-table"><thead><tr><th>INSTRUMENT</th><th>POSITION</th><th>EXNESS LOTS</th><th>MNQ EQUIV.</th><th>AVG PRICE</th><th>MARK</th><th>OPEN P&amp;L</th><th>SL</th><th>TP</th><th>ACTION</th></tr></thead><tbody>${state.paper.positions.map(p=>{const pnl=openPnl(p),lots=toExnessLots(Math.abs(p.qty));return `<tr><td>USTEC</td><td class="${p.qty>0?'text-green':'text-red'}">${p.qty>0?'LONG':'SHORT'}</td><td>${num(lots,2)}</td><td>${num(Math.abs(p.qty),2)}</td><td>${num(p.avgPrice,1)}</td><td>${num(markPrice(p.symbol),1)}</td><td class="${pnl>0?'text-green':pnl<0?'text-red':''}">${money(pnl)}</td><td>${p.sl?num(p.sl,1):'—'}</td><td>${p.tp?num(p.tp,1):'—'}</td><td><button class="row-action" data-manage="${p.id}">Adjust</button> <button class="row-action close" data-close="${p.id}">Close</button></td></tr>`}).join('')}</tbody></table>`;
-      host.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closePosition(defaultSymbol)));
-      host.querySelectorAll('[data-manage]').forEach(b=>b.addEventListener('click',()=>loadPositionManagement(b.dataset.manage)));
-    }else if(activeTab==='orders'){
-      if(!state.paper.orders.length){host.innerHTML='<div class="empty-state">No working orders</div>';return}
-      host.innerHTML=`<table class="dock-table"><thead><tr><th>INSTRUMENT</th><th>TYPE</th><th>SIDE</th><th>EXNESS LOTS</th><th>MNQ EQUIV.</th><th>ENTRY</th><th>SL</th><th>TP</th><th>TIME</th><th>ACTION</th></tr></thead><tbody>${state.paper.orders.map(o=>`<tr><td>USTEC</td><td>${o.orderType.toUpperCase()}</td><td class="${o.side==='buy'?'text-green':'text-red'}">${o.side.toUpperCase()}</td><td>${num(o.lots,2)}</td><td>${num(toMnqContracts(o.lots),2)}</td><td>${num(o.price,1)}</td><td>${o.sl?num(o.sl,1):'—'}</td><td>${o.tp?num(o.tp,1):'—'}</td><td>${new Date(o.time).toLocaleTimeString('vi-VN',{hour12:false})}</td><td><button class="row-action" data-edit="${o.id}">Modify</button> <button class="row-action" data-cancel="${o.id}">Cancel</button></td></tr>`).join('')}</tbody></table>`;
-      host.querySelectorAll('[data-cancel]').forEach(b=>b.addEventListener('click',()=>cancelOrder(b.dataset.cancel)));
-      host.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>loadOrderForEdit(b.dataset.edit)));
-    }else if(activeTab==='history'){
-      if(!state.paper.history.length){host.innerHTML='<div class="empty-state">No executions yet</div>';return}
-      host.innerHTML=`<table class="dock-table"><thead><tr><th>TIME</th><th>INSTRUMENT</th><th>TYPE</th><th>SIDE</th><th>EXNESS LOTS</th><th>MNQ EQUIV.</th><th>FILL PRICE</th><th>REALIZED P&amp;L</th></tr></thead><tbody>${state.paper.history.map(h=>`<tr><td>${new Date(h.time).toLocaleString('vi-VN',{hour12:false})}</td><td>USTEC</td><td>${esc(String(h.orderType).toUpperCase())} · ${esc(h.kind)}</td><td class="${h.side==='buy'?'text-green':'text-red'}">${h.side.toUpperCase()}</td><td>${num(h.lots,2)}</td><td>${num(h.qty,2)}</td><td>${num(h.price,1)}</td><td class="${h.realized>0?'text-green':h.realized<0?'text-red':''}">${money(h.realized)}</td></tr>`).join('')}</tbody></table>`;
-    }else{
-      const open=totalOpenPnl();host.innerHTML=`<div class="account-view"><div class="account-card"><div class="label">STARTING BALANCE</div><div class="value">${money(state.paper.startingBalance)}</div></div><div class="account-card"><div class="label">CURRENT BALANCE</div><div class="value">${money(state.paper.balance)}</div></div><div class="account-card"><div class="label">UNREALIZED P&amp;L</div><div class="value ${open>0?'text-green':open<0?'text-red':''}">${money(open)}</div></div><div class="account-card"><div class="label">EQUITY</div><div class="value">${money(equity())}</div></div></div><div class="account-actions"><span>Model: 1 Exness USTEC lot = 0.5 MNQ equivalent = $1 per index point. Costs and margin are not modelled.</span><button class="btn small danger" id="reset-paper">Reset paper account</button></div>`;
-      $('reset-paper').addEventListener('click',resetPaper);
-    }
-  }
-
-  function mobileNavigate(target){
-    document.querySelectorAll('.mobile-nav button').forEach(b=>b.classList.toggle('active',b.id===`mobile-${target}`));
-    if(target==='chart')document.querySelector('.center').scrollIntoView({behavior:'smooth',block:'start'});
-    if(target==='trade')document.querySelector('.ticket').scrollIntoView({behavior:'smooth',block:'start'});
-    if(target==='positions'){activeTab='positions';renderDock();document.querySelector('.dock').scrollIntoView({behavior:'smooth',block:'start'});}
-    if(target==='orders'){activeTab='orders';renderDock();document.querySelector('.dock').scrollIntoView({behavior:'smooth',block:'start'});}
-  }
-
-  $('buy-side').addEventListener('click',()=>{orderSide='buy';renderTicket()});
-  $('sell-side').addEventListener('click',()=>{orderSide='sell';renderTicket()});
-  $('order-type').addEventListener('change',()=>{if($('order-type').value!=='market')$('trigger-price').value=String(markPrice());renderTicket()});
-  ['quantity','trigger-price','stop-loss','take-profit'].forEach(fieldId=>$(fieldId).addEventListener('input',()=>{renderOrderSummary();renderOrderMap()}));
-  $('update-price').addEventListener('click',updateMarkPrice);
-  $('mark-price').addEventListener('keydown',e=>{if(e.key==='Enter')updateMarkPrice()});
-  $('trigger-price').addEventListener('keydown',e=>{if(e.key==='Enter')applyTicketAction()});
-  $('submit-order').addEventListener('click',applyTicketAction);
-  $('cancel-ticket-mode').addEventListener('click',cancelTicketMode);
-  $('map-stage').addEventListener('pointerdown',handleMapPointerDown);
-  $('map-stage').addEventListener('pointermove',handleMapPointerMove);
-  $('map-stage').addEventListener('pointerup',handleMapPointerUp);
-  $('map-stage').addEventListener('pointercancel',handleMapPointerUp);
-  document.querySelectorAll('.dock-tab').forEach(b=>b.addEventListener('click',()=>{activeTab=b.dataset.tab;renderDock()}));
-  $('dialog-close').addEventListener('click',()=>$('info-dialog').close());$('dialog-ok').addEventListener('click',()=>$('info-dialog').close());
-  $('mobile-chart').addEventListener('click',()=>mobileNavigate('chart'));
-  $('mobile-trade').addEventListener('click',()=>mobileNavigate('trade'));
-  $('mobile-positions').addEventListener('click',()=>mobileNavigate('positions'));
-  $('mobile-orders').addEventListener('click',()=>mobileNavigate('orders'));
-
-  function updateClock(){$('clock').textContent=new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date())+' ICT'}
-
-  // Initial normalization and UI paint.
-  state.currentSymbol=defaultSymbol;state.watchlist=[defaultSymbol];
-  if(state.paper.markPrices[defaultSymbol]==null)state.paper.markPrices[defaultSymbol]=25000;
-  renderTimeframes();renderStudies();renderWatchlist();updateInstrument();$('chart-style').value=state.style;renderTicket();renderDock();updateClock();setInterval(updateClock,1000);persist();loadChart();
-  window.addEventListener('storage',e=>{if(e.key===STORAGE_KEY)toast('Paper account data changed in another tab. Reload to sync.')});
-})();
-</script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
